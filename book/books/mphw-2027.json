@@ -24,7 +24,7 @@
   {"group":"subject","mock":24,"title":"Mental Health","focus":"Basics of psychology, mental hygiene, self-understanding, normal and abnormal behaviour, common mental disorders, referral"},
   {"group":"subject","mock":24,"title":"Health Communication and Vital Statistics","focus":"Communication types, channels and barriers, health education methods, audio-visual aids, planning health education, referrals, records and reports, vital statistics and rates"},
   {"group":"computer","mock":52,"title":"Computer Skills","focus":"Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"},
-  {"group":"general","mock":52,"title":"Haryana GK","focus":"Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"},
+  {"group":"general","mock":52,"title":"Haryana GK","topics":["Haryana history","Geography","Districts","Culture and literature","Civics","Environment"],"focus":"Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"},
   {"group":"general","mock":52,"title":"Reasoning, Maths and Science","focus":"Exam-level reasoning, arithmetic and general science with solved examples"}
  ],
  "product": {

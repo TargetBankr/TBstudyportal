@@ -210,7 +210,7 @@ def main():
     n_mock = sorted({len(m) for m in mocks})
     fix = lambda s: s.replace("{practice}", str(n_practice)).replace("720", str(n_practice))
     # Always built from the real chapters, so the page never promises what the book lacks.
-    topics = [{"title": f"Chapter {i}: {c['title']}", "points": [x.strip() for x in s["focus"].split(",")][:6]}
+    topics = [{"title": f"Chapter {i}: {c['title']}", "points": s.get("topics") or [x.strip() for x in s["focus"].split(",")][:6]}
               for i, (c, s) in enumerate(zip(book, cfg["chapters"]), 1)]
     features = [fix(f) for f in p["features"]]
     if n_mock != [sum(cfg.get("split", {"x": 100}).values())]:

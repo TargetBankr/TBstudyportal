@@ -5,7 +5,7 @@ Subhu gives an exam name. Do all of this without asking him for more, unless the
 1. **Research.** Find the official syllabus (board website first), exam date, posts, pattern and weightage. Don't invent any of them. If there is no official syllabus, say so before building.
 2. **Config.** Copy `books/mphw-2027.json` to `books/<exam-slug>.json` and change everything exam-specific:
    - `id` (also the product URL slug), `exam`, `book_tag`, `theme` (teal/red/blue/amber), `language`, optional `mcq_language` for exams that shouldn't use the default English + Hinglish questions
-   - `chapters`: follow the official syllabus. Each has `title`, `focus` (comma-separated, becomes the topic list on the product page), `group`, `mock` (questions reserved for mocks)
+   - `chapters`: follow the official syllabus. Each has `title`, `focus` (comma-separated, becomes the topic list on the product page), `group`, `mock` (questions reserved for mocks). If `focus` contains instructions for Gemini, add `topics` (a clean list) for the product page
    - `split`: questions per mock for each `group`, from the official weightage (default 70/10/20). Reserve about 5-10% more than `split * mocks` in each group, because some questions fail verification
    - `product`: name, copy, FAQ, SEO fields, price (default 99, MRP 199), categories. Claim only what the book contains
 3. **Push** to `main`.
