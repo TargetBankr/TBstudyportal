@@ -1,0 +1,72 @@
+name: Make a PDF chapter
+
+on:
+  workflow_dispatch:
+    inputs:
+      exam:
+        description: "Exam name"
+        required: true
+        default: "HSSC MPHW 2027"
+      title:
+        description: "Chapter title"
+        required: true
+      focus:
+        description: "What the chapter must cover"
+        required: true
+      number:
+        description: "Chapter number"
+        required: true
+        default: "1"
+      mcqs:
+        description: "How many MCQs"
+        required: true
+        default: "40"
+      language:
+        description: "Language of the notes"
+        required: true
+        default: "Hindi in Devanagari with technical terms in English"
+      theme:
+        description: "Color"
+        type: choice
+        default: teal
+        options: [teal, red, blue, amber]
+
+permissions:
+  contents: read
+
+jobs:
+  chapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Refuse to run while the repo is public
+        if: ${{ !github.event.repository.private }}
+        run: |
+          echo "::error::This repo is public, so anyone could download the paid PDF from this run. Make the repo private first (Settings > General > Change visibility)."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt playwright
+      - name: Write the chapter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EXAM: ${{ inputs.exam }}
+          TITLE: ${{ inputs.title }}
+          FOCUS: ${{ inputs.focus }}
+          NUMBER: ${{ inputs.number }}
+          MCQS: ${{ inputs.mcqs }}
+          LANGUAGE_IN: ${{ inputs.language }}
+        run: |
+          python book/generate_chapter.py --exam "$EXAM" --title "$TITLE" --focus "$FOCUS" \
+            --number "$NUMBER" --mcqs "$MCQS" --language "$LANGUAGE_IN" --out out/chapter.json
+      - name: Render the PDF
+        env:
+          THEME: ${{ inputs.theme }}
+        run: python book/render.py out/chapter.pdf out/chapter.json --theme "$THEME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter
+          path: out
+          retention-days: 7
