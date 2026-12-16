@@ -93,7 +93,7 @@ def get_chapters(cfg, llm):
         want = cfg["practice_per_chapter"] + spec["mock"]
         print(f"chapter {n}: writing ({want} MCQs)", flush=True)
         a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
-                                  language=cfg["language"], number=n, mcqs=want)
+                                  language=cfg["language"], mcq_language=cfg.get("mcq_language"), number=n, mcqs=want)
         for attempt in range(1, 4):
             try:
                 ch = G.make(llm, a)
@@ -123,7 +123,7 @@ def split(cfg, chapters):
         book.append({**ch, "mcqs": qs[:keep], "book_title": cfg["book_title"], "book_tag": cfg["book_tag"]})
         pools.setdefault(spec["group"], []).append(qs[keep:])
     mocks = [[] for _ in range(cfg["mocks"])]
-    per_mock = {"subject": 70, "computer": 10, "general": 20}  # HSSC's 70/10/20 split
+    per_mock = cfg.get("split", {"subject": 70, "computer": 10, "general": 20})  # questions per mock, by chapter group
     for group, groups in pools.items():
         flat = []
         for j in range(max(map(len, groups))):  # round-robin so every chapter is represented
@@ -208,14 +208,17 @@ def main():
     p = cfg["product"]
     n_practice = sum(len(c["mcqs"]) for c in book)
     n_mock = sorted({len(m) for m in mocks})
-    fix = lambda s: s.replace("720", str(n_practice))
+    fix = lambda s: s.replace("{practice}", str(n_practice)).replace("720", str(n_practice))
+    # Always built from the real chapters, so the page never promises what the book lacks.
+    topics = [{"title": f"Chapter {i}: {c['title']}", "points": [x.strip() for x in s["focus"].split(",")][:6]}
+              for i, (c, s) in enumerate(zip(book, cfg["chapters"]), 1)]
     features = [fix(f) for f in p["features"]]
-    if n_mock != [100]:
+    if n_mock != [sum(cfg.get("split", {"x": 100}).values())]:
         features = [f"{cfg['mocks']} full mock tests, {sum(map(len, mocks))} questions in total" if "mock tests" in f else f for f in features]
     if not existing:
         top = rest("GET", "products?select=sort_order&order=sort_order.desc&limit=1")
         rest("POST", "products", {**p, "id": pid, "status": "draft", "features": features,
-             "meta_description": fix(p["meta_description"]), "screenshots": shots, "has_file": False, "has_demo": False,
+             "meta_description": fix(p["meta_description"]), "topic_breakdown": topics, "whats_inside": features, "screenshots": shots, "has_file": False, "has_demo": False,
              "exam_overview": p["exam_overview"], "sort_order": (top[0]["sort_order"] if top else 0) + 1})
     rest("POST", "product_files?on_conflict=product_id",
          {"product_id": pid, "paid_file_path": files[0]["path"], "paid_files": files, "demo_file_path": f"demo/{pid}.pdf"},

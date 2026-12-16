@@ -3,12 +3,16 @@ name: Build full book and list as draft
 on:
   workflow_dispatch:
     inputs:
+      book:
+        description: "Book file name in book/books without .json (empty = all)"
+        type: string
+        default: ""
       demo_only:
         description: "Only rebuild the free preview PDF"
         type: boolean
         default: false
   schedule:
-    # 13:50 IST daily, just after the Gemini free quota resets. Does nothing once the book is listed.
+    # 13:50 IST daily, just after the Gemini free quota resets. Continues unfinished books; listed books are skipped.
     - cron: "20 8 * * *"
 
 permissions:
@@ -30,6 +34,7 @@ jobs:
       - run: pip install -r requirements.txt playwright pypdfium2 pillow
       - name: Build
         env:
+          BOOK: ${{ inputs.book }}
           DEMO_ONLY: ${{ inputs.demo_only }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -57,4 +62,4 @@ jobs:
           GEMINI_KEY_6: ${{ secrets.GEMINI_KEY_6 }}
           GEMINI_KEY6: ${{ secrets.GEMINI_KEY6 }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: python book/build_book.py book/books/mphw-2027.json
+        run: python book/run_all.py

@@ -36,8 +36,10 @@ Every section needs a table, flow or cards where the content allows. **text** ma
 MCQ = """Write <<N>> multiple-choice questions for <<EXAM>>, chapter <<TITLE>>, answerable from these notes:
 <<NOTES>>
 Exactly 4 options of similar length, exactly one correct, no "all/none of the above", no duplicate facts.
-"q" in English, "q_hi" the same question in natural Hinglish (Devanagari with English technical terms), explanation one short sentence in the same Hinglish.
+<<MCQLANG>>
 Return ONLY JSON: {"questions":[{"q":"","q_hi":"","options":["","","",""],"answer":"B","explanation":""}]}"""
+
+DEFAULT_MCQ_LANG = '"q" in English, "q_hi" the same question in natural Hinglish (Devanagari with English technical terms), explanation one short sentence in the same Hinglish.'
 
 SOLVE = """Solve each question independently as a strict examiner. You are not shown the key.
 If no option or more than one option is defensible, or the wording is flawed, answer "X".
@@ -81,7 +83,7 @@ def make(llm, a):
         need = a.mcqs - len(ch["mcqs"])
         if need <= 0:
             break
-        raw = llm.ask_json(fill(MCQ, N=min(need + 6, 40), EXAM=a.exam, TITLE=a.title,
+        raw = llm.ask_json(fill(MCQ, MCQLANG=getattr(a, "mcq_language", None) or DEFAULT_MCQ_LANG, N=min(need + 6, 40), EXAM=a.exam, TITLE=a.title,
                                 NOTES=json.dumps(ch["sections"], ensure_ascii=False)
                                 + "\nDo not repeat these questions:\n" + "\n".join(m["q"] for m in ch["mcqs"])))
         cand = []
