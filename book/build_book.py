@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import generate_chapter as G  # noqa: E402
 import render as R  # noqa: E402
-from generate import Gemini, QuotaExhausted  # noqa: E402
+from generate import FatalAPIError, Gemini, QuotaExhausted  # noqa: E402
 
 SB = os.environ.get("SB_URL", "https://gkjiscpvuautdorvuvwr.supabase.co")
 KEY = os.environ.get("SUPABASE_SECRET_KEY", "")
@@ -49,6 +49,38 @@ def rest(method, path, obj=None, prefer=None):
         h["Prefer"] = prefer
     out = call(method, "/rest/v1/" + path, None if obj is None else json.dumps(obj).encode(), h)
     return json.loads(out) if out else None
+
+
+def gemini_keys():
+    """Every non-empty GEMINI* env var, deduplicated. -> [(name, key)]"""
+    out, seen = [], set()
+    for name in sorted(os.environ):
+        v = os.environ[name].strip()
+        if name.startswith("GEMINI") and v and v not in seen:
+            seen.add(v); out.append((name, v))
+    return out
+
+
+class Rotating(Gemini):
+    """Moves to the next key when one runs out of quota or is rejected."""
+
+    def __init__(self, keys, model):
+        super().__init__(keys[0][1], model)
+        self.keys, self.i = keys, 0
+
+    def ask_json(self, *a, **k):
+        while True:
+            try:
+                return super().ask_json(*a, **k)
+            except (QuotaExhausted, FatalAPIError) as e:
+                why = str(e).replace(self.api_key, "***")[:250]
+                print(f"    {self.keys[self.i][0]} unavailable: {why}", flush=True)
+                if self.i + 1 >= len(self.keys):
+                    if isinstance(e, QuotaExhausted):
+                        raise
+                    sys.exit("No Gemini key works: " + why)
+                self.i += 1
+                self.api_key, self._client = self.keys[self.i][1], None
 
 
 def get_chapters(cfg, llm):
@@ -117,8 +149,9 @@ def main():
     existing = rest("GET", f"products?id=eq.{q}&select=status,has_file")
     if existing and (existing[0]["status"] != "draft" or existing[0]["has_file"]):
         print(f"{pid} is already listed (status: {existing[0]['status']}). Nothing to do."); return
-    gem = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is not set")
-    llm = Gemini(gem, os.environ.get("QBANK_MODEL") or "gemini-2.5-flash")
+    keys = gemini_keys() or sys.exit("No GEMINI_API_KEY secret is set")
+    print(f"{len(keys)} Gemini key(s): " + ", ".join(n for n, _ in keys))
+    llm = Rotating(keys, os.environ.get("QBANK_MODEL") or "gemini-2.5-flash")
     try:
         chapters = get_chapters(cfg, llm)
     except QuotaExhausted:
