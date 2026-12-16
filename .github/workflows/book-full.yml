@@ -3,8 +3,8 @@ name: Build full book and list as draft
 on:
   workflow_dispatch:
   schedule:
-    # 13:10 IST daily, just after the Gemini free quota resets. Does nothing once the book is listed.
-    - cron: "40 7 * * *"
+    # 13:50 IST daily, just after the Gemini free quota resets. Does nothing once the book is listed.
+    - cron: "20 8 * * *"
 
 permissions:
   contents: read
