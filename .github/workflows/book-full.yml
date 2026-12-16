@@ -1,0 +1,30 @@
+name: Build full book and list as draft
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 13:10 IST daily, just after the Gemini free quota resets. Does nothing once the book is listed.
+    - cron: "40 7 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-full
+  cancel-in-progress: false
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt playwright pypdfium2 pillow
+      - name: Build
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python book/build_book.py book/books/mphw-2027.json

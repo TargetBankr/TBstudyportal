@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Build a whole book and list it on target1st.in as a DRAFT product.
+
+  GEMINI_API_KEY=... SUPABASE_SECRET_KEY=... python book/build_book.py book/books/mphw-2027.json
+
+Safe to run again and again. Each finished chapter is saved in the private `paid-files`
+bucket, so a run that hits the Gemini quota picks up where it stopped. Nothing paid is
+written to the repo, to artifacts or to the logs (this repo may be public).
+It only ever creates a draft. A product that is no longer a draft is never touched.
+"""
+import io, json, os, random, sys, tempfile, types, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+import generate_chapter as G  # noqa: E402
+import render as R  # noqa: E402
+from generate import Gemini, QuotaExhausted  # noqa: E402
+
+SB = os.environ.get("SB_URL", "https://gkjiscpvuautdorvuvwr.supabase.co")
+KEY = os.environ.get("SUPABASE_SECRET_KEY", "")
+MAX_BYTES = 15 * 1024 * 1024
+
+
+def call(method, path, body=None, headers=None, missing_ok=False):
+    h = {"apikey": KEY, **(headers or {})}
+    if KEY.startswith("eyJ"):
+        h["Authorization"] = "Bearer " + KEY
+    req = urllib.request.Request(SB + path, data=body, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode(errors="replace")
+        if missing_ok and e.code in (400, 404) and "not" in txt.lower() and "found" in txt.lower():
+            return None
+        sys.exit(f"Supabase {method} {path.split('?')[0]} failed: {e.code} {txt[:300]}")
+
+
+def upload(bucket, path, data, ctype):
+    if len(data) > MAX_BYTES:
+        sys.exit(f"{path} is {len(data)/1e6:.1f} MB, over the bucket's 15 MB limit")
+    call("POST", f"/storage/v1/object/{bucket}/{path}", data, {"Content-Type": ctype, "x-upsert": "true"})
+
+
+def rest(method, path, obj=None, prefer=None):
+    h = {"Content-Type": "application/json"}
+    if prefer:
+        h["Prefer"] = prefer
+    out = call(method, "/rest/v1/" + path, None if obj is None else json.dumps(obj).encode(), h)
+    return json.loads(out) if out else None
+
+
+def get_chapters(cfg, llm):
+    done = []
+    for n, spec in enumerate(cfg["chapters"], 1):
+        key = f"book-build/{cfg['id']}/ch{n:02d}.json"
+        raw = call("GET", f"/storage/v1/object/authenticated/paid-files/{key}", missing_ok=True)
+        if raw:
+            done.append(json.loads(raw)); print(f"chapter {n}: already done"); continue
+        want = cfg["practice_per_chapter"] + spec["mock"]
+        print(f"chapter {n}: writing ({want} MCQs)", flush=True)
+        a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
+                                  language=cfg["language"], number=n, mcqs=want)
+        ch = G.make(llm, a)
+        if len(ch["mcqs"]) < want * 0.85:
+            sys.exit(f"chapter {n}: only {len(ch['mcqs'])}/{want} questions passed verification; run again")
+        upload("paid-files", key, json.dumps(ch, ensure_ascii=False).encode(), "application/json")
+        done.append(ch)
+    return done
+
+
+def split(cfg, chapters):
+    """Practice questions stay in the chapter; the rest are dealt into the mocks, never repeated."""
+    book, pools = [], {}
+    for ch, spec in zip(chapters, cfg["chapters"]):
+        qs = ch["mcqs"]
+        keep = min(cfg["practice_per_chapter"], len(qs))
+        book.append({**ch, "mcqs": qs[:keep], "book_title": cfg["book_title"], "book_tag": cfg["book_tag"]})
+        pools.setdefault(spec["group"], []).append(qs[keep:])
+    mocks = [[] for _ in range(cfg["mocks"])]
+    per_mock = {"subject": 70, "computer": 10, "general": 20}  # HSSC's 70/10/20 split
+    for group, groups in pools.items():
+        flat = []
+        for j in range(max(map(len, groups))):  # round-robin so every chapter is represented
+            flat += [pool[j] for pool in groups if j < len(pool)]
+        for i, q in enumerate(flat[: per_mock[group] * len(mocks)]):
+            mocks[i % len(mocks)].append(q)
+    for i, m in enumerate(mocks):
+        random.Random(i).shuffle(m)
+    return book, mocks
+
+
+def screenshots(cfg, pdf_path):
+    import pypdfium2 as pdfium
+    from PIL import Image
+    urls = []
+    doc = pdfium.PdfDocument(str(pdf_path))
+    for n in range(min(8, len(doc))):
+        page = doc[n].render(scale=1.75).to_pil().convert("RGB")
+        page.thumbnail((1040, 1860))
+        canvas = Image.new("RGB", (1080, 1920), "#073b4c")
+        canvas.paste(page, ((1080 - page.width) // 2, (1920 - page.height) // 2))
+        buf = io.BytesIO(); canvas.save(buf, "WEBP", quality=80)
+        path = f"previews/{cfg['id']}/shot-{n+1}.webp"
+        upload("public-assets", path, buf.getvalue(), "image/webp")
+        urls.append(f"{SB}/storage/v1/object/public/public-assets/{path}")
+    return urls
+
+
+def main():
+    cfg = json.loads(Path(sys.argv[1]).read_text())
+    if not KEY:
+        sys.exit("SUPABASE_SECRET_KEY is not set. Add it in GitHub: Settings > Secrets and variables > Actions.")
+    pid = cfg["id"]
+    q = urllib.parse.quote(pid)
+    existing = rest("GET", f"products?id=eq.{q}&select=status,has_file")
+    if existing and (existing[0]["status"] != "draft" or existing[0]["has_file"]):
+        print(f"{pid} is already listed (status: {existing[0]['status']}). Nothing to do."); return
+    gem = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is not set")
+    llm = Gemini(gem, os.environ.get("QBANK_MODEL") or "gemini-2.5-flash")
+    try:
+        chapters = get_chapters(cfg, llm)
+    except QuotaExhausted:
+        print("::notice::Gemini quota used up for today. Finished chapters are saved; the next scheduled run continues."); return
+
+    book, mocks = split(cfg, chapters)
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        R.make_pdf(t / "notes.pdf", R.build_html(book, cfg["theme"]))
+        R.make_pdf(t / "mocks.pdf", R.build_mocks_html(cfg, mocks))
+        demo = [{**book[0], "mcqs": book[0]["mcqs"][:10], "book_tag": "Free sample: Chapter 1"}]
+        R.make_pdf(t / "demo.pdf", R.build_html(demo, cfg["theme"]))
+        files = [{"path": f"paid/{pid}-notes.pdf", "label": "Notes + MCQs"},
+                 {"path": f"paid/{pid}-mocks.pdf", "label": f"{cfg['mocks']} Mock Tests"}]
+        upload("paid-files", files[0]["path"], (t / "notes.pdf").read_bytes(), "application/pdf")
+        upload("paid-files", files[1]["path"], (t / "mocks.pdf").read_bytes(), "application/pdf")
+        upload("paid-files", f"demo/{pid}.pdf", (t / "demo.pdf").read_bytes(), "application/pdf")
+        shots = screenshots(cfg, t / "demo.pdf")
+
+    p = cfg["product"]
+    n_practice = sum(len(c["mcqs"]) for c in book)
+    n_mock = sorted({len(m) for m in mocks})
+    fix = lambda s: s.replace("720", str(n_practice))
+    features = [fix(f) for f in p["features"]]
+    if n_mock != [100]:
+        features = [f"{cfg['mocks']} full mock tests, {sum(map(len, mocks))} questions in total" if "mock tests" in f else f for f in features]
+    if not existing:
+        top = rest("GET", "products?select=sort_order&order=sort_order.desc&limit=1")
+        rest("POST", "products", {**p, "id": pid, "status": "draft", "features": features,
+             "meta_description": fix(p["meta_description"]), "screenshots": shots, "has_file": False, "has_demo": False,
+             "exam_overview": p["exam_overview"], "sort_order": (top[0]["sort_order"] if top else 0) + 1})
+    rest("POST", "product_files?on_conflict=product_id",
+         {"product_id": pid, "paid_file_path": files[0]["path"], "paid_files": files, "demo_file_path": f"demo/{pid}.pdf"},
+         prefer="resolution=merge-duplicates")
+    rest("PATCH", f"products?id=eq.{q}&status=eq.draft", {"has_file": True, "has_demo": True, "screenshots": shots})
+    print(f"::notice::Done. {pid} is in target1st.in/admin as a draft.")
+
+
+if __name__ == "__main__":
+    main()

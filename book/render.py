@@ -72,22 +72,60 @@ def chapter(ch):
     return "".join(out)
 
 
-def build_html(chs, theme):
-    main, dark, soft = THEMES[theme]
+def style(theme):
+    main_c, dark, soft = THEMES[theme]
     faces = ""
     for f in sorted((HERE / "fonts").glob("*.woff2")):
         m = re.match(r"(noto-sans-devanagari|baloo-2)-(latin|devanagari)-(\d+)", f.name)
         fam = "Noto" if m[1].startswith("noto") else "Baloo"
         rng = "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF" if m[2] == "devanagari" else "U+0000-08FF,U+2000-200B,U+200E-20B8,U+20BA-25CB,U+25CD-A82F"
         faces += f"@font-face{{font-family:{fam};font-weight:{m[3]};src:url('{f.as_uri()}') format('woff2');unicode-range:{rng}}}\n"
-    css = (HERE / "book.css").read_text().replace("__MAIN__", main).replace("__DARK__", dark).replace("__SOFT__", soft)
-    first = chs[0]
-    cover = f'''<div class="cover"><div class="brand">TARGET<b>1ST</b></div>
-      <div class="exam">{t(first["exam"])}</div><h1>{t(first.get("book_title", "Complete Notes + MCQs"))}</h1>
-      <div class="tag">{t(first.get("book_tag", ""))}</div>
-      <div class="chips"><span>Notes</span><span>MCQs + Explanations</span><span>Memory Tricks</span><span>1-Page Revision</span></div>
+    css = (HERE / "book.css").read_text().replace("__MAIN__", main_c).replace("__DARK__", dark).replace("__SOFT__", soft)
+    return f"<!doctype html><meta charset='utf-8'><style>{faces}{css}</style>"
+
+
+def cover(exam, title, tag, chips):
+    c = "".join(f"<span>{t(x)}</span>" for x in chips)
+    return f'''<div class="cover"><div class="brand">TARGET<b>1ST</b></div>
+      <div class="exam">{t(exam)}</div><h1>{t(title)}</h1>
+      <div class="tag">{t(tag)}</div><div class="chips">{c}</div>
       <div class="foot">target1st.in</div></div>'''
-    return f"<!doctype html><meta charset='utf-8'><style>{faces}{css}</style>{cover}" + "".join(chapter(c) for c in chs)
+
+
+def build_html(chs, theme):
+    first = chs[0]
+    out = style(theme) + cover(first["exam"], first.get("book_title", "Complete Notes + MCQs"), first.get("book_tag", ""),
+                               ["Notes", "MCQs + Explanations", "Memory Tricks", "1-Page Revision"])
+    if len(chs) > 1:
+        rows = "".join(f'<li><em>{c["number"]:02d}</em>{t(c["title"])}</li>' for c in chs)
+        out += f'<div class="band brk"><b>Contents</b><span>पढ़ते जाओ, tick करते जाओ</span></div><ol class="toc">{rows}</ol>'
+    return out + "".join(chapter(c) for c in chs)
+
+
+def build_mocks_html(cfg, mocks):
+    out = style(cfg["theme"]) + cover(cfg["exam"], f"{len(mocks)} Full Mock Tests", cfg["book_tag"], ["Exam pattern", "Answer keys", "Explanations"])
+    for n, qs in enumerate(mocks, 1):
+        out += f'<div class="band brk"><b>Mock Test {n}</b><span>{len(qs)} questions</span></div><div class="qs">'
+        for i, q in enumerate(qs, 1):
+            opts = "".join(f'<li><i>{"ABCD"[j]}</i>{t(o)}</li>' for j, o in enumerate(q["options"]))
+            hi = f'<div class="hi">{t(q["q_hi"])}</div>' if q.get("q_hi") else ""
+            out += f'<div class="q"><div class="qt"><em>{i}</em><div>{t(q["q"])}{hi}</div></div><ol>{opts}</ol></div>'
+        out += f'</div><div class="band brk"><b>Mock {n}: Answers</b><span>explanations के साथ</span></div><div class="ans">'
+        for i, q in enumerate(qs, 1):
+            out += f'<div class="a"><em>{i}</em><i>{q["answer"]}</i><div>{t(q["explanation"])}</div></div>'
+        out += "</div>"
+    return out
+
+
+def make_pdf(out, doc):
+    out = Path(out).resolve(); page_html = out.with_suffix(".html")
+    page_html.write_text(doc)
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=shutil.which("google-chrome"), args=["--allow-file-access-from-files"])
+        pg = b.new_page(); pg.goto(page_html.as_uri(), timeout=300000); pg.evaluate("document.fonts.ready")
+        pg.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
+        b.close()
+    page_html.unlink()
 
 
 def main():
@@ -95,15 +133,8 @@ def main():
     ap.add_argument("out"); ap.add_argument("chapters", nargs="+"); ap.add_argument("--theme", default="teal", choices=THEMES)
     a = ap.parse_args()
     chs = sorted((json.loads(Path(p).read_text()) for p in a.chapters), key=lambda c: c["number"])
-    out = Path(a.out).resolve(); page_html = out.with_suffix(".html")
-    page_html.write_text(build_html(chs, a.theme))
-    exe = shutil.which("google-chrome")
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=exe, args=["--allow-file-access-from-files"])
-        pg = b.new_page(); pg.goto(page_html.as_uri()); pg.evaluate("document.fonts.ready")
-        pg.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
-        b.close()
-    page_html.unlink()
+    out = Path(a.out)
+    make_pdf(out, build_html(chs, a.theme))
     print("wrote", out)
 
 

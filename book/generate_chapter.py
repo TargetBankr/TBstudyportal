@@ -66,12 +66,13 @@ def make(llm, a):
         sys.exit("Gemini kept returning malformed notes")
 
     seen = set()
-    for _ in range(4):
+    for _ in range(4 + a.mcqs // 20):
         need = a.mcqs - len(ch["mcqs"])
         if need <= 0:
             break
-        raw = llm.ask_json(fill(MCQ, N=need + 6, EXAM=a.exam, TITLE=a.title,
-                                NOTES=json.dumps(ch["sections"], ensure_ascii=False)))
+        raw = llm.ask_json(fill(MCQ, N=min(need + 6, 40), EXAM=a.exam, TITLE=a.title,
+                                NOTES=json.dumps(ch["sections"], ensure_ascii=False)
+                                + "\nDo not repeat these questions:\n" + "\n".join(m["q"] for m in ch["mcqs"])))
         cand = []
         for r in raw.get("questions", []):
             it = clean_item(r)
