@@ -94,9 +94,21 @@ def get_chapters(cfg, llm):
         print(f"chapter {n}: writing ({want} MCQs)", flush=True)
         a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
                                   language=cfg["language"], number=n, mcqs=want)
-        ch = G.make(llm, a)
-        if len(ch["mcqs"]) < want * 0.85:
-            sys.exit(f"chapter {n}: only {len(ch['mcqs'])}/{want} questions passed verification; run again")
+        for attempt in range(1, 4):
+            try:
+                ch = G.make(llm, a)
+            except QuotaExhausted:
+                raise
+            except (Exception, SystemExit) as e:
+                if str(e).startswith("No Gemini key"):
+                    raise
+                print(f"chapter {n}: attempt {attempt} failed ({type(e).__name__})", flush=True)
+                continue
+            if len(ch["mcqs"]) >= want * 0.85:
+                break
+            print(f"chapter {n}: attempt {attempt} got only {len(ch['mcqs'])}/{want} verified", flush=True)
+        else:
+            sys.exit(f"chapter {n} failed 3 times; finished chapters are saved")
         upload("paid-files", key, json.dumps(ch, ensure_ascii=False).encode(), "application/json")
         done.append(ch)
     return done

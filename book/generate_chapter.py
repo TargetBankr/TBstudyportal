@@ -51,16 +51,27 @@ def fill(s, **kw):
     return s
 
 
+def rows(x, key):
+    """Gemini sometimes returns the bare list instead of {key: [...]}."""
+    if isinstance(x, dict):
+        x = x.get(key, [])
+    return [r for r in x if isinstance(r, dict)] if isinstance(x, list) else []
+
+
 def make(llm, a):
     for attempt in range(3):
         notes = llm.ask_json(fill(NOTES, EXAM=a.exam, TITLE=a.title, FOCUS=a.focus, LANG=a.language), temperature=0.5)
+        if isinstance(notes, list) and len(notes) == 1:
+            notes = notes[0]
+        if not isinstance(notes, dict):
+            continue
         ch = {"exam": a.exam, "number": a.number, "title": a.title, "title_hi": notes.get("title_hi", ""),
               "sections": notes.get("sections", []), "revision": notes.get("revision", []), "mcqs": []}
         try:
             render_chapter(ch)  # catches a malformed block before we spend more calls
             if ch["sections"] and ch["revision"]:
                 break
-        except (KeyError, ValueError, TypeError) as e:
+        except (KeyError, ValueError, TypeError, AttributeError) as e:
             print(f"notes attempt {attempt + 1} malformed: {e!r}")
     else:
         sys.exit("Gemini kept returning malformed notes")
@@ -74,7 +85,7 @@ def make(llm, a):
                                 NOTES=json.dumps(ch["sections"], ensure_ascii=False)
                                 + "\nDo not repeat these questions:\n" + "\n".join(m["q"] for m in ch["mcqs"])))
         cand = []
-        for r in raw.get("questions", []):
+        for r in rows(raw, "questions"):
             it = clean_item(r)
             if it and it["q"].lower() not in seen:
                 seen.add(it["q"].lower())
@@ -84,7 +95,7 @@ def make(llm, a):
             continue
         blind = [{"n": i, "q": c["q"], "options": dict(zip(LETTERS, c["options"]))} for i, c in enumerate(cand, 1)]
         res = llm.ask_json(fill(SOLVE, QS=json.dumps(blind, ensure_ascii=False)), model=llm.verify_model, temperature=0.1)
-        got = {r.get("n"): str(r.get("answer", "")).upper() for r in res.get("results", [])}
+        got = {r.get("n"): str(r.get("answer", "")).upper() for r in rows(res, "results")}
         for i, c in enumerate(cand, 1):
             if got.get(i) == c["answer"] and len(ch["mcqs"]) < a.mcqs:
                 ch["mcqs"].append({k: c[k] for k in ("q", "q_hi", "options", "answer", "explanation")})
