@@ -2,6 +2,11 @@ name: Build full book and list as draft
 
 on:
   workflow_dispatch:
+    inputs:
+      demo_only:
+        description: "Only rebuild the free preview PDF"
+        type: boolean
+        default: false
   schedule:
     # 13:50 IST daily, just after the Gemini free quota resets. Does nothing once the book is listed.
     - cron: "20 8 * * *"
@@ -25,6 +30,7 @@ jobs:
       - run: pip install -r requirements.txt playwright pypdfium2 pillow
       - name: Build
         env:
+          DEMO_ONLY: ${{ inputs.demo_only }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY1: ${{ secrets.GEMINI_API_KEY1 }}

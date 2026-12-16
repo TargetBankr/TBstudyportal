@@ -152,11 +152,34 @@ def screenshots(cfg, pdf_path):
     return urls
 
 
+def demo_html(cfg, ch1):
+    """Chapter 1 with clickable links to the product page: after the cover and at the end."""
+    url = f"https://target1st.in/products/{cfg['id']}/"
+    price = cfg["product"]["price"]
+    def cta(head, sub):
+        return (f'<a class="cta" href="{url}"><b>{head}</b><span>{sub}</span>'
+                f'<i>Get the full PDF for ₹{price} →</i></a>')
+    demo = [{**ch1, "mcqs": ch1["mcqs"][:10], "book_tag": "Free sample: Chapter 1"}]
+    doc = R.build_html(demo, cfg["theme"])
+    first = cta("यह free preview है: Chapter 1", "Full PDF में 18 chapters, practice MCQs explanations के साथ और 5 full mock tests")
+    last = cta("Chapter 1 अच्छा लगा?", "बाकी 17 chapters और 5 full mock tests भी इसी तरह हैं")
+    mark = '<section class="opener">'
+    doc = doc.replace(mark, f'<div class="ctapage">{first}</div>' + mark, 1)
+    return doc + f'<div class="ctapage">{last}</div>'
+
+
 def main():
     cfg = json.loads(Path(sys.argv[1]).read_text())
     if not KEY:
         sys.exit("SUPABASE_SECRET_KEY is not set. Add it in GitHub: Settings > Secrets and variables > Actions.")
     pid = cfg["id"]
+    if os.environ.get("DEMO_ONLY") == "true":  # rebuild only the free preview; paid files and listing untouched
+        raw = call("GET", f"/storage/v1/object/authenticated/paid-files/book-build/{pid}/ch01.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "demo.pdf"
+            R.make_pdf(out, demo_html(cfg, json.loads(raw)))
+            upload("paid-files", f"demo/{pid}.pdf", out.read_bytes(), "application/pdf")
+        print("::notice::Free preview PDF rebuilt with product links."); return
     q = urllib.parse.quote(pid)
     existing = rest("GET", f"products?id=eq.{q}&select=status,has_file")
     if existing and (existing[0]["status"] != "draft" or existing[0]["has_file"]):
@@ -174,8 +197,7 @@ def main():
         t = Path(tmp)
         R.make_pdf(t / "notes.pdf", R.build_html(book, cfg["theme"]))
         R.make_pdf(t / "mocks.pdf", R.build_mocks_html(cfg, mocks))
-        demo = [{**book[0], "mcqs": book[0]["mcqs"][:10], "book_tag": "Free sample: Chapter 1"}]
-        R.make_pdf(t / "demo.pdf", R.build_html(demo, cfg["theme"]))
+        R.make_pdf(t / "demo.pdf", demo_html(cfg, book[0]))
         files = [{"path": f"paid/{pid}-notes.pdf", "label": "Notes + MCQs"},
                  {"path": f"paid/{pid}-mocks.pdf", "label": f"{cfg['mocks']} Mock Tests"}]
         upload("paid-files", files[0]["path"], (t / "notes.pdf").read_bytes(), "application/pdf")
