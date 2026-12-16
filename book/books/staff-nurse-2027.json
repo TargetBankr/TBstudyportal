@@ -1,0 +1,238 @@
+{
+ "id": "hssc-staff-nurse-2027",
+ "exam": "HSSC Staff Nurse 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Staff Nurse + Sister Tutor, official Group-2 syllabus. Hindi + English terms में।",
+ "theme": "blue",
+ "language": "Hindi in Devanagari with technical terms in English",
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Anatomy",
+   "focus": "Anatomical terms, skeleton and joints, muscles, organs of each body system"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Physiology",
+   "focus": "Blood, cardiovascular, respiratory, digestive, renal, endocrine, nervous and reproductive physiology"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Nutrition and Biochemistry",
+   "focus": "Macronutrients, vitamins and minerals, deficiency diseases, therapeutic diets, carbohydrate protein and fat metabolism, enzymes, normal lab values"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Nursing Foundations",
+   "focus": "Nursing process, vital signs, infection control, medication administration, positions, catheterisation, documentation, patient safety, biomedical waste"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Psychology and Sociology",
+   "focus": "Learning, motivation, personality, intelligence, defence mechanisms, family and marriage, social groups, culture and health, social problems"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Microbiology",
+   "focus": "Classification of microbes, immunity, sterilisation and disinfection, specimen collection, hospital acquired infections"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Pharmacology",
+   "focus": "Pharmacokinetics, routes, major drug classes, antidotes, adverse effects, emergency drugs, dosage and drip-rate calculations"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Pathology and Genetics",
+   "focus": "Cell injury, inflammation, neoplasia, haematological disorders, chromosomes, inheritance patterns, genetic disorders, genetic counselling"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Medical Surgical Nursing: Heart, Lungs, GI",
+   "focus": "Cardiac disorders, ECG basics, respiratory disorders, oxygen therapy, chest drainage, gastrointestinal and liver disorders"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Medical Surgical Nursing: Renal, Endocrine, Neuro, Ortho",
+   "focus": "Kidney disorders and dialysis, diabetes, thyroid and adrenal disorders, stroke, head injury, GCS, fractures and traction"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Medical Surgical Nursing: Critical Care and Geriatrics",
+   "focus": "Perioperative nursing, emergency and triage, CPR, shock, burns, oncology, eye and ENT, care of the elderly"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Community Health Nursing",
+   "focus": "Levels of prevention, epidemiology, health system in India, home visiting, communicable diseases, environmental health, demography"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "National Health Programmes",
+   "focus": "National Health Mission, National Immunization Schedule and cold chain, TB, leprosy, vector-borne diseases, NCD programmes, Ayushman Bharat"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Communication and Education Technology",
+   "focus": "Communication process and barriers, therapeutic communication, teaching methods, audio-visual aids, lesson planning, health education"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Child Health Nursing",
+   "focus": "Growth and development, newborn care and resuscitation, IMNCI, feeding, childhood illnesses, congenital anomalies"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Mental Health Nursing",
+   "focus": "Mental status examination, schizophrenia, mood and anxiety disorders, substance use, psychopharmacology, ECT, Mental Healthcare Act 2017"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Midwifery: Pregnancy and Antenatal Care",
+   "focus": "Reproductive anatomy, fertilisation and placenta, diagnosis of pregnancy, antenatal care, high-risk pregnancy, pre-eclampsia, APH, MTP Act"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Obstetric Nursing: Labour and Postnatal Care",
+   "focus": "Stages of labour, partograph, malpresentations, PPH, obstetric emergencies, puerperium, normal neonate, family planning"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Nursing Research and Statistics",
+   "focus": "Research process, designs, sampling, data collection, validity and reliability, mean median mode, standard deviation, tests of significance, research ethics"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Management of Nursing Services and Education",
+   "focus": "Principles of management, staffing, ward management, supervision, leadership, quality assurance, nursing education, INC and nursing councils, legal issues"
+  },
+  {
+   "group": "computer",
+   "mock": 55,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Haryana GK",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ],
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Staff Nurse 2027 Complete Notes + MCQs + 5 Mock Tests",
+  "icon": "👩‍⚕️",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 99,
+  "original_price": 199,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Staff Nurse और Sister Tutor के लिए notes, MCQs with explanations और 5 full mock tests.",
+  "description": "HSSC Staff Nurse (Group-2, Advt. 04/2026) के official syllabus पर बनी PDF. हर chapter में Hindi + English terms में notes, memory tricks, practice MCQs with explanations और 1-page revision. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "23 chapters on the official Group-2 syllabus",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter",
+   "Staff Nurse + Sister Tutor"
+  ],
+  "meta_description": "HSSC Staff Nurse 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests on the official Group-2 syllabus. Hindi + English. Instant email delivery.",
+  "article_title": "HSSC Staff Nurse 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Staff Nurse written exam (Advt. 04/2026, Group-2) has 100 questions in 1 hour 45 minutes, with a tentative weightage of 70% nursing subjects, 10% computer and 20% general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Is this for Staff Nurse or Sister Tutor?",
+    "a": "Both. They share the Group-2 syllabus and written exam."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Notes are in Hindi with technical terms in English. Questions are in English with a Hinglish line."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Posts",
+    "value": "Staff Nurse / Nurse / Sister Tutor (Group-2)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "1,803"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Exam date",
+    "value": "17 January 2027 (tentative)"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Nursing subjects",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}

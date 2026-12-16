@@ -161,8 +161,8 @@ def demo_html(cfg, ch1):
                 f'<i>Get the full PDF for ₹{price} →</i></a>')
     demo = [{**ch1, "mcqs": ch1["mcqs"][:10], "book_tag": "Free sample: Chapter 1"}]
     doc = R.build_html(demo, cfg["theme"])
-    first = cta("यह free preview है: Chapter 1", "Full PDF में 18 chapters, practice MCQs explanations के साथ और 5 full mock tests")
-    last = cta("Chapter 1 अच्छा लगा?", "बाकी 17 chapters और 5 full mock tests भी इसी तरह हैं")
+    first = cta("यह free preview है: Chapter 1", f"Full PDF में {len(cfg['chapters'])} chapters, practice MCQs explanations के साथ और {cfg['mocks']} full mock tests")
+    last = cta("Chapter 1 अच्छा लगा?", f"बाकी {len(cfg['chapters']) - 1} chapters और {cfg['mocks']} full mock tests भी इसी तरह हैं")
     mark = '<section class="opener">'
     doc = doc.replace(mark, f'<div class="ctapage">{first}</div>' + mark, 1)
     return doc + f'<div class="ctapage">{last}</div>'
