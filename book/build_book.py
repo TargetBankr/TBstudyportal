@@ -84,7 +84,7 @@ class Rotating(Gemini):
 
 
 def get_chapters(cfg, llm):
-    done = []
+    done, failed = [], []
     for n, spec in enumerate(cfg["chapters"], 1):
         key = f"book-build/{cfg['id']}/ch{n:02d}.json"
         raw = call("GET", f"/storage/v1/object/authenticated/paid-files/{key}", missing_ok=True)
@@ -94,6 +94,7 @@ def get_chapters(cfg, llm):
         print(f"chapter {n}: writing ({want} MCQs)", flush=True)
         a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
                                   language=cfg["language"], mcq_language=cfg.get("mcq_language"), number=n, mcqs=want)
+        best = None
         for attempt in range(1, 4):
             try:
                 ch = G.make(llm, a)
@@ -104,13 +105,19 @@ def get_chapters(cfg, llm):
                     raise
                 print(f"chapter {n}: attempt {attempt} failed ({type(e).__name__})", flush=True)
                 continue
-            if len(ch["mcqs"]) >= want * 0.85:
+            if best is None or len(ch["mcqs"]) > len(best["mcqs"]):
+                best = ch
+            if len(best["mcqs"]) >= want * 0.85:
                 break
             print(f"chapter {n}: attempt {attempt} got only {len(ch['mcqs'])}/{want} verified", flush=True)
-        else:
-            sys.exit(f"chapter {n} failed 3 times; finished chapters are saved")
-        upload("paid-files", key, json.dumps(ch, ensure_ascii=False).encode(), "application/json")
-        done.append(ch)
+        # A full set of practice questions is enough; other chapters' spares fill the mocks.
+        if best is None or len(best["mcqs"]) < cfg["practice_per_chapter"]:
+            print(f"chapter {n}: failed for now, moving on to the next one", flush=True)
+            failed.append(n); continue
+        upload("paid-files", key, json.dumps(best, ensure_ascii=False).encode(), "application/json")
+        done.append(best)
+    if failed:
+        sys.exit(f"chapters {failed} failed; all others are saved, run again to retry only these")
     return done
 
 
