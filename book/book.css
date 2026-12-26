@@ -48,6 +48,7 @@ td:first-child{font-weight:600}
 .qt{display:flex;gap:2mm;font-weight:600}
 .qt em{font-style:normal;background:__DARK__;color:#fff;border-radius:2mm;min-width:6.5mm;height:5.5mm;text-align:center;font-size:8.3pt;line-height:5.5mm}
 .hi{font-weight:400;color:#56616f}
+.bi{display:block;font-weight:400;opacity:.78}
 .q ol{list-style:none;margin:1.3mm 0 0;padding:0 0 0 8.5mm}
 .q li{margin:.6mm 0;display:flex;gap:1.8mm}
 .q li i{font-style:normal;color:__MAIN__;font-weight:700;min-width:3.5mm}

@@ -1,0 +1,239 @@
+{
+ "id": "hssc-radiographer-2027",
+ "exam": "HSSC Radiographer 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Group-3 syllabus. Full English + हिंदी.",
+ "theme": "red",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Anatomy: Cell, Tissue, Blood, Heart and Lymphatics",
+   "focus": "Cell, tissues, blood and blood groups, cardiovascular system, haemopoietic and lymphatic system"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Anatomy: Respiratory, Digestive, Urinary, Reproductive",
+   "focus": "Respiratory system, digestive system, urinary system, male and female reproductive system"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Anatomy: Bones, Joints, Muscles and Surface Markings",
+   "focus": "Skeleton, joints, muscles, surface anatomy, surface markings and radiographic landmarks"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Anatomy: Nervous, Endocrine and Sense Organs",
+   "focus": "Brain, spinal cord and nerves, endocrine glands, ear, nose, throat and eye"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Basic and Radiation Physics",
+   "focus": "Atomic structure, electricity and magnetism, electromagnetic spectrum, radioactivity, interaction of X-rays with matter, inverse square law"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "X-ray Production and X-ray Tube",
+   "focus": "Production of X-rays, bremsstrahlung and characteristic radiation, X-ray tube parts, anode heel effect, focal spot, tube rating, heat units, kVp and mAs"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Radiation Detection, Measurement and Units",
+   "focus": "Radiation units, ionisation chamber, GM counter, scintillation detector, TLD, OSL and film badge"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "X-ray Machines, Circuits and Maintenance",
+   "focus": "High tension transformer, autotransformer, rectification, filament circuit, exposure timers, AEC, collimator, grids, mobile and portable units, care and maintenance"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "X-ray Film, Cassettes and Intensifying Screens",
+   "focus": "Film structure and types, characteristic curve, speed and contrast, cassettes, intensifying screens, film storage"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Film Processing and Processing Faults",
+   "focus": "Darkroom, developer and fixer chemistry, manual and automatic processing, silver recovery, film artefacts and faults"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Positioning: Chest and Abdomen",
+   "focus": "Chest PA, AP, lateral, apicogram and decubitus, ribs and sternum, abdomen erect and supine, KUB"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Positioning: Upper and Lower Limb",
+   "focus": "Hand, wrist, forearm, elbow, shoulder, foot, ankle, leg, knee, femur, standard and special views"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Positioning: Spine and Pelvis",
+   "focus": "Cervical, thoracic, lumbar and sacral spine views, pelvis, hip joint, sacroiliac joints"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Positioning: Skull, Sinuses and Special Views",
+   "focus": "Skull views, Water's, Caldwell and Towne views, facial bones, mandible, mastoids, dental, trauma and paediatric radiography"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "CR, Digital Radiography and Mammography",
+   "focus": "Computed radiography, imaging plate, flat panel detectors, PACS and DICOM, mammography equipment and views"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "CT Scan",
+   "focus": "CT generations, gantry and detectors, Hounsfield units, windowing, spiral and multislice CT, artefacts, CT contrast studies"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "MRI and Ultrasound",
+   "focus": "MRI principles, T1 and T2, sequences, MRI safety and contrast, ultrasound physics, transducers, modes, Doppler"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Contrast Media and Special Procedures",
+   "focus": "Contrast media and reactions, barium swallow, meal, follow through and enema, IVU, MCU, HSG, fistulogram, sinogram, fluoroscopy"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Quality Control and NABH Standards",
+   "focus": "Quality assurance tests for X-ray equipment, accuracy of kVp, timer and mA, beam alignment, reject analysis, NABH and NABL requirements"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Radiation Safety: ICRP and AERB",
+   "focus": "Biological effects of radiation, ALARA, current ICRP and AERB dose limits, protective devices, shielding, room layout and planning, personnel monitoring"
+  },
+  {
+   "group": "computer",
+   "mock": 55,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Haryana GK",
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ]
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Radiographer 2027 Complete Notes + MCQs + 5 Mock Tests",
+  "icon": "🩻",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 149,
+  "original_price": 299,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Radiographer के लिए English + Hindi notes, MCQs with explanations और 5 full mock tests.",
+  "description": "HSSC Radiographer (Group-3, Advt. 04/2026) के official syllabus पर बनी bilingual PDF. Notes, memory tricks, practice MCQs with explanations और 1-page revision, English और Hindi दोनों में. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "23 chapters on the official Group-3 syllabus",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Full English + Hindi",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "meta_description": "HSSC Radiographer 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests on the Group-3 syllabus. English + Hindi. Instant email delivery.",
+  "article_title": "HSSC Radiographer 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Radiographer written exam (Advt. 04/2026, Group-3) has 100 questions in 1 hour 45 minutes, with a tentative weightage of 70% radiography subjects, 10% computer and 20% general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Which posts is this for?",
+    "a": "Radiographer in the Health Department and DMER, Haryana (Group-3)."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi, in both notes and questions."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Post",
+    "value": "Radiographer (Group-3)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "131"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Exam date",
+    "value": "13 February 2027 (tentative)"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Radiography subjects",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}

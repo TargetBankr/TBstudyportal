@@ -20,7 +20,9 @@ THEMES = {  # main, dark, soft tint
 
 def t(s):
     s = html.escape(str(s))
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    en, sep, hi = s.partition("‖")  # bilingual books: English, then Hindi on its own line
+    return f'{en.strip()}<span class="bi">{hi.strip()}</span>' if sep and hi.strip() else s
 
 
 def block(b):

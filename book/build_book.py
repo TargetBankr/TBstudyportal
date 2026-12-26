@@ -93,7 +93,8 @@ def get_chapters(cfg, llm):
         want = cfg["practice_per_chapter"] + spec["mock"]
         print(f"chapter {n}: writing ({want} MCQs)", flush=True)
         a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
-                                  language=cfg["language"], mcq_language=cfg.get("mcq_language"), number=n, mcqs=want)
+                                  language=cfg["language"], mcq_language=cfg.get("mcq_language"),
+                                  bilingual=cfg.get("bilingual", False), number=n, mcqs=want)
         best = None
         for attempt in range(1, 4):
             try:
