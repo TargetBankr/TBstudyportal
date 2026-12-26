@@ -1,0 +1,239 @@
+{
+ "id": "hssc-draftsman-2027",
+ "exam": "HSSC Draftsman (Civil) 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Draftsman, Tracer, Assistant Draftsman. Full English + हिंदी.",
+ "theme": "amber",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Engineering Drawing: Instruments, Lines, Scales",
+   "focus": "Drawing instruments, sheet sizes and layout, IS 962 and SP 46:2003, types of lines, lettering, dimensioning, symbols and conventions, scales and representative fraction"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Engineering Drawing: Projections",
+   "focus": "Geometrical constructions, orthographic, isometric, oblique and perspective projections, first and third angle, sections"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Building Materials: Stone, Brick, Lime, Cement",
+   "focus": "Stones, bricks, lime, pozzolana, cement, sand and aggregates, clay products, field and laboratory tests"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Building Materials: Timber, Metals and Others",
+   "focus": "Timber, plywood and boards, bitumen and asphalt, paints and varnishes, metals, plastics, mortar and concrete"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Building Construction: Foundations and Masonry",
+   "focus": "Parts of a building, construction sequence, foundations, bearing capacity, stone and brick masonry bonds, shoring, scaffolding, underpinning, timbering"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Building Components and Finishes",
+   "focus": "Damp proofing, anti-termite treatment, arches, lintels, chajja, centering and shuttering, floors, roofs, stairs, lifts"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Carpentry, Doors, Windows and Electrical",
+   "focus": "Carpentry joints, doors, windows, ventilators, plumbing fittings, domestic electrical wiring, workshop safety, PPE, 5S and first aid"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Surveying: Chain, Compass and Plane Table",
+   "focus": "Principles of surveying, chain survey, compass bearings and local attraction, plane table methods"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Surveying: Levelling and Contouring",
+   "focus": "Levelling instruments, height of instrument and rise and fall methods, reduced levels, curvature and refraction, contour characteristics"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Surveying: Theodolite, Total Station and GPS",
+   "focus": "Theodolite adjustments and traversing, total station, GPS, areas and volumes"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Roads, Railways, Bridges and Tunnels",
+   "focus": "Road alignment, camber, gradient, curves, road drainage, pavement types, railway track basics, bridges, culverts, tunnels"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Water Resources and Irrigation",
+   "focus": "Hydrology, duty and delta, methods of irrigation, reservoirs, dams, weirs, canals and cross drainage works"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Water Supply and Sanitation",
+   "focus": "Water demand and quality, water treatment, distribution, house drainage and plumbing, sewerage and sewage treatment"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "RCC Structures",
+   "focus": "Concrete mix and grades, water cement ratio, slump test, IS 456 provisions, reinforcement, beams, slabs, columns, footings"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Steel Structures and Strength of Materials",
+   "focus": "Stress, strain, elasticity, bending moment and shear force basics, steel sections, riveted, bolted and welded connections, trusses"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Estimating and Costing",
+   "focus": "Methods of estimate, units of measurement, quantity calculation, rate analysis, specifications, valuation"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Building Planning and Bye-laws",
+   "focus": "Principles of planning, orientation, building bye-laws, FAR and setbacks, residential and commercial planning, prefabricated and earthquake resistant structures"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "AutoCAD and CAD Software",
+   "focus": "AutoCAD commands, toolbars and shortcuts, 2D and 3D drafting, layers, plotting, basics of 3D modelling, WaterCAD and ArcGIS"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Workshop Calculation and Mensuration",
+   "focus": "Units and conversions, fractions, ratio, percentage, algebra, trigonometry, mensuration of areas and volumes, profit and loss"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Material Science and Workshop Science",
+   "focus": "Ferrous and non-ferrous metals, iron and steel, mass, density, specific gravity, heat, temperature and heat transfer"
+  },
+  {
+   "group": "computer",
+   "mock": 55,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Haryana GK",
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ]
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Draftsman (Civil) / Tracer / Assistant Draftsman 2027 Notes + MCQs + 5 Mock Tests",
+  "icon": "📐",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 149,
+  "original_price": 299,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Draftsman, Tracer और Assistant Draftsman (Civil) के लिए English + Hindi notes, MCQs और 5 full mock tests.",
+  "description": "HSSC Draftsman (Civil) / Tracer (Group-2) और Assistant Draftsman (Civil) (Group-10), Advt. 02/2026 के syllabus पर बनी bilingual PDF. Notes, memory tricks, practice MCQs with explanations और 1-page revision, English और Hindi दोनों में. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "23 chapters for Group-2 and Group-10",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Full English + Hindi",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "meta_description": "HSSC Draftsman Civil, Tracer and Assistant Draftsman 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests. English + Hindi.",
+  "article_title": "HSSC Draftsman (Civil) 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Draftsman written exams under Advt. 02/2026 (Group-2 and Group-10) have a tentative weightage of 70% civil subjects, 10% computer and 20% general awareness. Each paper has 100 questions in 1 hour 45 minutes. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Which posts is this for?",
+    "a": "Draftsman (Civil), Tracer and related posts (Group-2), and Assistant Draftsman (Civil) (Group-10)."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi, in both notes and questions."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Posts",
+    "value": "Draftsman / Tracer (Group-2), Assistant Draftsman (Group-10)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "337 (Group-2) + 185 (Group-10)"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Exam date",
+    "value": "20 and 21 February 2027 (tentative)"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Civil subjects",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}
