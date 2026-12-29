@@ -221,11 +221,18 @@ def main():
     one = os.environ.get("BOOK", "").strip()
     keys = B.gemini_keys() or sys.exit("No GEMINI_API_KEY secret is set")
     llm = B.Rotating(keys, os.environ.get("QBANK_MODEL") or "gemini-2.5-flash")
+    failed = []
     try:
         for name in [one] if one else extra["order"]:  # one exam is finished before the next starts
-            make_one(llm, name, extra)
+            try:
+                make_one(llm, name, extra)
+            except SystemExit as e:  # one exam failing must not block the others
+                print(f"::error::{name}: {e}")
+                failed.append(name)
     except QuotaExhausted:
         print("::notice::Gemini quota used up for today. Progress is saved; the next run continues.")
+    if failed:
+        sys.exit("failed: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
