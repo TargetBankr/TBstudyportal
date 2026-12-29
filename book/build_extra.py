@@ -59,23 +59,30 @@ def shuffled(q):
 def batch(llm, exam, title, topics, need, seen, recent):
     raw = llm.ask_json(G.fill(PROMPT, EXAM=exam, TITLE=title, TOPICS=topics, MCQLANG=G.BI_MCQ,
                               N=min(need + 5, 30), AVOID="\n".join(recent) or "(none)"), max_out=60000)
-    cand, local = [], []
-    for r in G.rows(raw, "questions"):
+    cand, local, why = [], [], {"invalid": 0, "repeat": 0}
+    got_rows = G.rows(raw, "questions")
+    for r in got_rows:
         it = clean_item({**r, "explanation": ""})
         hi = " ".join(str(r.get("q_hi", "")).split())
         expl = " ".join(str(r.get("explanation", "")).split())[:600]
         if not it or not re.search("[\u0900-\u097f]", hi) or re.search(r"(?i)\boption\s*\(?[A-D]\b", expl):
+            why["invalid"] += 1
             continue
         if repeated(it["q"], seen + local):
+            why["repeat"] += 1
             continue
         local.append(tokens(it["q"]))
         cand.append({"q": it["q"], "q_hi": hi, "options": it["options"], "answer": it["answer"], "explanation": expl})
-    if not cand:
+    if not cand:  # counts only: the log may be public
+        print(f"    nothing usable: returned {len(got_rows)}, {why}, reply type {type(raw).__name__}"
+              f"{' keys ' + str(list(raw)[:4])[:80] if isinstance(raw, dict) else ''}", flush=True)
         return []
     blind = [{"n": i, "q": c["q"], "options": dict(zip(LETTERS, c["options"]))} for i, c in enumerate(cand, 1)]
     res = llm.ask_json(G.fill(G.SOLVE, QS=json.dumps(blind, ensure_ascii=False)), model=llm.verify_model, temperature=0.1)
     got = {str(r.get("n")): str(r.get("answer", "")).upper() for r in G.rows(res, "results")}
-    return [shuffled(c) for i, c in enumerate(cand, 1) if got.get(str(i)) == c["answer"]][:need]
+    ok = [shuffled(c) for i, c in enumerate(cand, 1) if got.get(str(i)) == c["answer"]][:need]
+    print(f"    returned {len(got_rows)}, {why}, checked {len(cand)}, passed {len(ok)}", flush=True)
+    return ok
 
 
 def quotas(total, n):
@@ -84,11 +91,11 @@ def quotas(total, n):
 
 def chapter_questions(llm, cfg, spec, number, want, gap, book_qs, seen):
     path = f"book-build/{cfg['id']}/extra/ch{number:02d}.json"
-    state = load(path) or {"mcqs": [], "closed": False}
+    state = load(path) or {"mcqs": []}
     qs = state["mcqs"]
     seen += [tokens(q["q"]) for q in qs]
     empty = 0
-    while len(qs) < want and not state["closed"]:
+    while len(qs) < want and empty < 6:  # six dry batches in a row: give up for this run
         gap_left = gap["count"] - len(qs) if gap else 0
         topics = gap["topics"] if gap_left > 0 else spec["focus"] + (". Also " + gap["topics"] if gap else "")
         need = gap_left if gap_left > 0 else want - len(qs)
@@ -97,8 +104,7 @@ def chapter_questions(llm, cfg, spec, number, want, gap, book_qs, seen):
         qs += got
         seen += [tokens(q["q"]) for q in got]
         empty = 0 if got else empty + 1
-        state["closed"] = empty >= 4  # the topic is used up; keep what passed
-        save(path, state)
+        save(path, {"mcqs": qs})
         print(f"  chapter {number}: {len(qs)}/{want}", flush=True)
     return qs
 
