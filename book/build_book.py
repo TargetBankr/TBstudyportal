@@ -66,15 +66,25 @@ FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lit
 
 
 class Rotating(Gemini):
-    """Moves to the next model, then the next key, when quota runs out or one is refused."""
+    """Moves to another model when one is overloaded, out of quota or refused, then to the next key."""
 
     def __init__(self, keys, model):
         super().__init__(keys[0][1], model)
         self.keys, self.i, self.m = keys, 0, 0
         self.models = [model] + [x for x in FALLBACK_MODELS if x != model]
+        self.dead = set()  # models this key has no quota or no access for
         self.spent = False  # true once any key has run out of quota
 
+    def _next_model(self, skip):
+        for step in range(1, len(self.models)):
+            m = (self.m + step) % len(self.models)
+            if m not in self.dead and m not in skip:
+                return m
+        return None
+
     def ask_json(self, prompt, model=None, **k):
+        k.setdefault("attempts", 3)  # switching models beats waiting on a busy one
+        busy = set()
         while True:
             use = self.models[self.m]
             try:
@@ -84,16 +94,25 @@ class Rotating(Gemini):
                 print(f"    {self.keys[self.i][0]} / {use} unavailable: {why}", flush=True)
                 quota = isinstance(e, QuotaExhausted)
                 self.spent = self.spent or quota
-                # a bad key fails on every model; anything else is worth trying on the next one
-                if (quota or why.startswith("notfound")) and self.m + 1 < len(self.models):
-                    self.m += 1
+                self.dead.add(self.m)
+                # a bad key fails on every model; anything else is worth trying on another one
+                nxt = self._next_model(busy) if quota or why.startswith("notfound") else None
+                if nxt is not None:
+                    self.m = nxt
                     continue
                 if self.i + 1 >= len(self.keys):
                     if self.spent:
                         raise QuotaExhausted(why)
                     sys.exit("No Gemini key works: " + why)
-                self.i, self.m = self.i + 1, 0
+                self.i, self.m, self.dead, busy = self.i + 1, 0, set(), set()
                 self.api_key, self._client = self.keys[self.i][1], None
+            except RuntimeError:  # overloaded or garbled replies
+                busy.add(self.m)
+                nxt = self._next_model(busy)
+                if nxt is None:
+                    raise
+                self.m = nxt
+                print(f"    {use} keeps failing, switching to {self.models[nxt]}", flush=True)
 
 
 def get_chapters(cfg, llm):
