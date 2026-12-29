@@ -217,8 +217,11 @@ def make_one(llm, name, extra):
         short = extra["questions"] - sum(len(q) for _, q in chapters)
         if short <= 0:
             break
-        more = chapter_questions(llm, cfg, spec, i + 1, len(qs) + min(short, 10), None, saved[i]["mcqs"], seen)
-        qs[:] = more
+        try:
+            qs[:] = chapter_questions(llm, cfg, spec, i + 1, len(qs) + min(short, 10), None, saved[i]["mcqs"], seen)
+        except (QuotaExhausted, RuntimeError, SystemExit) as e:  # extras only; keep what is already saved
+            print(f"    stopped filling the shortfall: {str(e)[:100]}", flush=True)
+            break
 
     total = sum(len(q) for _, q in chapters)
     if total < extra["questions"] * 0.95:
