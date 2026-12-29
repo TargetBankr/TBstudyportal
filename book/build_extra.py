@@ -186,7 +186,9 @@ def make_one(llm, name, extra):
     pid = cfg["id"]
     out_path = f"paid/{pid}-important-questions.pdf"
     files = attached(pid)
-    if any(f["path"] == out_path for f in files):
+    want_total = f'{extra["questions"]} Important Questions'
+    # Naming a book rebuilds its file in place, e.g. to fill a shortfall.
+    if any(f["path"] == out_path and (f["label"] == want_total or not os.environ.get("BOOK")) for f in files):
         print(f"{pid}: already attached. Nothing to do."); return
     print(f"===== {pid}", flush=True)
 

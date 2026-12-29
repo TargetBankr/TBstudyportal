@@ -61,25 +61,38 @@ def gemini_keys():
     return out
 
 
+# Newer keys are refused gemini-2.5 ("not available to new users"); free quota is also per model.
+FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+
+
 class Rotating(Gemini):
-    """Moves to the next key when one runs out of quota or is rejected."""
+    """Moves to the next model, then the next key, when quota runs out or one is refused."""
 
     def __init__(self, keys, model):
         super().__init__(keys[0][1], model)
-        self.keys, self.i = keys, 0
+        self.keys, self.i, self.m = keys, 0, 0
+        self.models = [model] + [x for x in FALLBACK_MODELS if x != model]
+        self.spent = False  # true once any key has run out of quota
 
-    def ask_json(self, *a, **k):
+    def ask_json(self, prompt, model=None, **k):
         while True:
+            use = self.models[self.m]
             try:
-                return super().ask_json(*a, **k)
+                return super().ask_json(prompt, model=use, **k)
             except (QuotaExhausted, FatalAPIError) as e:
                 why = str(e).replace(self.api_key, "***")[:250]
-                print(f"    {self.keys[self.i][0]} unavailable: {why}", flush=True)
+                print(f"    {self.keys[self.i][0]} / {use} unavailable: {why}", flush=True)
+                quota = isinstance(e, QuotaExhausted)
+                self.spent = self.spent or quota
+                # a bad key fails on every model; anything else is worth trying on the next one
+                if (quota or why.startswith("notfound")) and self.m + 1 < len(self.models):
+                    self.m += 1
+                    continue
                 if self.i + 1 >= len(self.keys):
-                    if isinstance(e, QuotaExhausted):
-                        raise
+                    if self.spent:
+                        raise QuotaExhausted(why)
                     sys.exit("No Gemini key works: " + why)
-                self.i += 1
+                self.i, self.m = self.i + 1, 0
                 self.api_key, self._client = self.keys[self.i][1], None
 
 
