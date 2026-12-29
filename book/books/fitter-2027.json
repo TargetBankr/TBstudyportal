@@ -1,0 +1,239 @@
+{
+ "id": "hssc-fitter-2027",
+ "exam": "HSSC Fitter / Technical Assistant 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Fitter, Plant Attendant, Gas Room Operator. Full English + हिंदी.",
+ "theme": "blue",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Workshop Safety, First Aid and 5S",
+   "focus": "Safety signs, personal protective equipment, fire and extinguishers, first aid, 5S"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Marking and Measuring Tools",
+   "focus": "Surface plate, scriber, punches, dividers, try square, surface gauge, steel rule, calipers"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Hand Tools and Fitting Operations",
+   "focus": "Vices, files, hacksaw, chisels, hammers, spanners, filing and chipping, scraping and surface finishing"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Properties of Metals and Heat Treatment",
+   "focus": "Physical and mechanical properties, annealing, normalising, hardening, tempering, case hardening"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Ferrous and Non-ferrous Metals",
+   "focus": "Pig iron, cast iron, wrought iron, steel, alloy steels, copper, aluminium, brass, bronze"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Sheet Metal, Soldering, Brazing and Riveting",
+   "focus": "Sheet metal tools and operations, gauges, seams, solders and fluxes, brazing, rivet types and joints"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Welding",
+   "focus": "Gas and arc welding, flames, cylinders, electrodes, joints and positions, defects, welding safety"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Drilling, Threads, Taps and Dies",
+   "focus": "Drilling machines, drill angles, reaming, thread terms and forms, taps, dies, tap drill size"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Grinding Wheels and Grinding",
+   "focus": "Abrasives, grit, grade, bond, wheel specification, dressing, truing, balancing, safety"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Gauges, Limits, Fits and Tolerances",
+   "focus": "Basic size, tolerance, allowance, types of fits, hole and shaft basis, plug, ring, snap gauges, slip gauges"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Precision Measuring Instruments",
+   "focus": "Vernier caliper, micrometer, height gauge, dial test indicator, bevel protractor, sine bar, least count"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Lathe and Cutting Tools",
+   "focus": "Lathe parts and operations, tool angles, tool materials, cutting speed, feed, taper turning, thread cutting, coolants"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Bearings",
+   "focus": "Plain and anti-friction bearings, ball and roller bearings, materials, fitting, removal, faults"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Pipes and Pipe Fitting",
+   "focus": "Pipe materials and sizes, fittings, pipe threads, valves, cocks, pipe bending and joints"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Jigs and Fixtures",
+   "focus": "Purpose, difference, location principles, clamping, drill jig types, bushes"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Power Transmission: Belts, Couplings and Gears",
+   "focus": "Belt and pulley drives, chain drives, couplings, keys, gear types, velocity ratio"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Pneumatics",
+   "focus": "Compressors, air treatment, cylinders, direction and flow control valves, symbols, simple circuits"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Hydraulics",
+   "focus": "Pascal's law, hydraulic oil, pumps, valves, actuators, accumulators, faults"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Lubrication and Maintenance",
+   "focus": "Lubricant types and properties, methods of lubrication, preventive and breakdown maintenance, assembly"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Rigging and Lifting",
+   "focus": "Wire and fibre ropes, slings, shackles, eye bolts, pulley blocks, chain hoist, cranes, safe working load, hand signals"
+  },
+  {
+   "group": "computer",
+   "mock": 55,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Haryana GK",
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ]
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Fitter / Technical Assistant (Group-5) 2027 Notes + MCQs + 5 Mock Tests",
+  "icon": "⚙️",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 149,
+  "original_price": 299,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Fitter / Technical Assistant (Group-5) के लिए English + Hindi notes, MCQs और 5 full mock tests.",
+  "description": "HSSC Fitter / Technical Assistant (Group-5), Advt. 02/2026 के syllabus पर बनी bilingual PDF. Notes, memory tricks, practice MCQs with explanations और 1-page revision, English और Hindi दोनों में. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "23 chapters for Group-5",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Full English + Hindi",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "meta_description": "HSSC Fitter / Technical Assistant Group-5 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests. English + Hindi.",
+  "article_title": "HSSC Fitter / Technical Assistant (Group-5) 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Group-5 written exam under Advt. 02/2026 has a tentative weightage of 70% trade subject, 10% computer and 20% general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Which posts is this for?",
+    "a": "Fitter, Technical Assistant, Plant Attendant, Gas Room Operator (Group-5, ITI Fitter/Turner)."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi, in both notes and questions."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Posts",
+    "value": "Fitter, Technical Assistant, Plant Attendant, Gas Room Operator (Group-5)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "82"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Exam date",
+    "value": "28 February 2027 (tentative)"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Trade subject",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}

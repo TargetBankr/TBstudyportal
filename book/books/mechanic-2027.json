@@ -1,0 +1,239 @@
+{
+ "id": "hssc-mechanic-2027",
+ "exam": "HSSC Mechanic / Operator 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Mechanic, Operator and related posts. Full English + हिंदी.",
+ "theme": "red",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Occupational Safety and Health",
+   "focus": "Workshop safety rules, personal protective equipment, fire and extinguishers, first aid, 5S, waste disposal and pollution"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Hand and Power Tools",
+   "focus": "Files, hacksaw, chisels, hammers, spanners, torque wrench, pullers, taps and dies, portable power tools and their care"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Measuring Systems and Precision Instruments",
+   "focus": "Metric and British units, steel rule, calipers, vernier caliper, micrometer, dial gauge, feeler gauge, limits and fits"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Drilling Machines",
+   "focus": "Types of drilling machines, drill bits and angles, speed and feed, reaming, countersinking, counterboring, safety"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Basic Electricity and Battery",
+   "focus": "Current, voltage, resistance, Ohm's law, series and parallel circuits, magnetism, lead acid battery, fuses, relays, basic electronics"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Hydraulics and Pneumatics",
+   "focus": "Pascal's law, pumps, valves, cylinders, actuators, compressors, air filters, regulators, symbols"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "IC Engines: Fundamentals and Construction",
+   "focus": "Two and four stroke cycles, petrol and diesel engines, engine terminology, cylinder block, head, piston, rings, connecting rod, crankshaft, camshaft, valves, firing order"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Petrol Fuel System and Ignition",
+   "focus": "Carburettor, multi point fuel injection, octane number, spark plug, ignition coil and timing, electronic engine management"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Diesel Fuel System",
+   "focus": "Fuel feed pump, fuel filters, inline and distributor pumps, injectors, governor, CRDI, cetane number, bleeding, turbocharger"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Cooling and Lubrication Systems",
+   "focus": "Air and water cooling, radiator, thermostat, water pump, coolant, lubricating oil properties and grades, oil pump, filters"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Intake, Exhaust and Emission Control",
+   "focus": "Air cleaner, manifolds, silencer, exhaust gases, catalytic converter, EGR, DPF, SCR, BS VI norms, pollution testing"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Charging and Starting Systems",
+   "focus": "Alternator, rectifier, voltage regulator, starter motor, solenoid, glow plug, circuit testing"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Engine Troubleshooting and Maintenance",
+   "focus": "Hard starting, overheating, smoke colours, low oil pressure, knocking, compression test, overhaul, periodic service"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Workshop Calculation",
+   "focus": "Unit conversion, fractions, percentage, area and volume, density, work, power, torque, mechanical advantage, compression ratio, swept volume"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Workshop Science and Materials",
+   "focus": "Properties of metals, ferrous and non-ferrous metals, heat treatment, heat and temperature, friction, levers, lubricants"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Clutch, Gearbox and Transmission",
+   "focus": "Clutch types and faults, manual and automatic gearbox, propeller shaft, universal joint, differential, axles"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Steering and Wheel Alignment",
+   "focus": "Steering gearboxes, linkage, power steering, caster, camber, toe, kingpin inclination, faults"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Suspension, Wheels and Tyres",
+   "focus": "Leaf and coil springs, torsion bar, shock absorbers, independent suspension, tyre construction, markings, wear and balancing"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Braking Systems",
+   "focus": "Drum and disc brakes, hydraulic brakes, master cylinder, brake fluid, bleeding, air brakes, ABS, parking brake"
+  },
+  {
+   "group": "subject",
+   "mock": 19,
+   "title": "Vehicle Safety Systems and Electric Vehicles",
+   "focus": "Airbags, seat belts, ESP, hybrid and electric vehicles, traction battery, motors, regenerative braking, high voltage safety"
+  },
+  {
+   "group": "computer",
+   "mock": 55,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Haryana GK",
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ]
+  },
+  {
+   "group": "general",
+   "mock": 55,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Mechanic / Operator (Group-4) 2027 Notes + MCQs + 5 Mock Tests",
+  "icon": "🔧",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 149,
+  "original_price": 299,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Mechanic / Operator (Group-4) के लिए English + Hindi notes, MCQs और 5 full mock tests.",
+  "description": "HSSC Mechanic / Operator (Group-4), Advt. 02/2026 के syllabus पर बनी bilingual PDF. Notes, memory tricks, practice MCQs with explanations और 1-page revision, English और Hindi दोनों में. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "23 chapters for Group-4",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Full English + Hindi",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "meta_description": "HSSC Mechanic / Operator Group-4 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests. English + Hindi.",
+  "article_title": "HSSC Mechanic / Operator (Group-4) 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Group-4 written exam under Advt. 02/2026 has a tentative weightage of 70% trade subject, 10% computer and 20% general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Which posts is this for?",
+    "a": "Mechanic, Junior Mechanic, Operator (Group-4, Matric + ITI)."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi, in both notes and questions."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Posts",
+    "value": "Mechanic, Junior Mechanic, Operator (Group-4)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "629"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Exam date",
+    "value": "14 February 2027 (tentative)"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Trade subject",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}
