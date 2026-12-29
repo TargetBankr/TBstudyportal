@@ -9,7 +9,7 @@ Progress is saved after every batch, so a run stopped by the Gemini quota contin
 The finished PDF is added to the product's paid files, so new buyers of a live product get it.
 Nothing paid is written to the repo, to artifacts or to the logs.
 """
-import json, os, random, re, sys, tempfile, urllib.parse
+import json, os, random, re, sys, tempfile, time, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -56,8 +56,19 @@ def shuffled(q):
     return {**q, "options": opts, "answer": LETTERS[opts.index(right)]}
 
 
+def patient(llm, *args, **kwargs):
+    """Gemini's "high demand" spells can outlast the normal retries; wait them out."""
+    for wait in (120, 300, 600):
+        try:
+            return llm.ask_json(*args, **kwargs)
+        except RuntimeError as e:
+            print(f"    Gemini unavailable ({str(e)[:80]}); waiting {wait}s", flush=True)
+            time.sleep(wait)
+    return llm.ask_json(*args, **kwargs)
+
+
 def batch(llm, exam, title, topics, need, seen, recent):
-    raw = llm.ask_json(G.fill(PROMPT, EXAM=exam, TITLE=title, TOPICS=topics, MCQLANG=G.BI_MCQ,
+    raw = patient(llm, G.fill(PROMPT, EXAM=exam, TITLE=title, TOPICS=topics, MCQLANG=G.BI_MCQ,
                               N=min(need + 5, 30), AVOID="\n".join(recent) or "(none)"), max_out=60000)
     cand, local, why = [], [], {"invalid": 0, "repeat": 0}
     got_rows = G.rows(raw, "questions")
@@ -78,7 +89,7 @@ def batch(llm, exam, title, topics, need, seen, recent):
               f"{' keys ' + str(list(raw)[:4])[:80] if isinstance(raw, dict) else ''}", flush=True)
         return []
     blind = [{"n": i, "q": c["q"], "options": dict(zip(LETTERS, c["options"]))} for i, c in enumerate(cand, 1)]
-    res = llm.ask_json(G.fill(G.SOLVE, QS=json.dumps(blind, ensure_ascii=False)), model=llm.verify_model, temperature=0.1)
+    res = patient(llm, G.fill(G.SOLVE, QS=json.dumps(blind, ensure_ascii=False)), model=llm.verify_model, temperature=0.1)
     got = {str(r.get("n")): str(r.get("answer", "")).upper() for r in G.rows(res, "results")}
     ok = [shuffled(c) for i, c in enumerate(cand, 1) if got.get(str(i)) == c["answer"]][:need]
     print(f"    returned {len(got_rows)}, {why}, checked {len(cand)}, passed {len(ok)}", flush=True)
@@ -119,7 +130,7 @@ def topup_notes(llm, cfg, gaps):
         return ch
     focus = "; ".join(g["topics"] for g in gaps)
     for _ in range(3):
-        n = llm.ask_json(G.fill(G.NOTES, EXAM=cfg["exam"], TITLE="Syllabus top-up", FOCUS=focus,
+        n = patient(llm, G.fill(G.NOTES, EXAM=cfg["exam"], TITLE="Syllabus top-up", FOCUS=focus,
                                 LANG=cfg["language"]) + G.BI_NOTES, temperature=0.4, max_out=60000)
         if isinstance(n, list) and len(n) == 1:
             n = n[0]
@@ -200,6 +211,14 @@ def make_one(llm, name, extra):
     for (i, spec), want in zip(subject, quotas(extra["questions"], len(subject))):
         qs = chapter_questions(llm, cfg, spec, i + 1, want, by_title.get(spec["title"]), saved[i]["mcqs"], seen)
         chapters.append((spec["title"], qs))
+
+    # Some topics run dry before their share; let the other chapters make up the difference.
+    for (i, spec), (_, qs) in zip(subject, chapters):
+        short = extra["questions"] - sum(len(q) for _, q in chapters)
+        if short <= 0:
+            break
+        more = chapter_questions(llm, cfg, spec, i + 1, len(qs) + min(short, 10), None, saved[i]["mcqs"], seen)
+        qs[:] = more
 
     total = sum(len(q) for _, q in chapters)
     if total < extra["questions"] * 0.95:
