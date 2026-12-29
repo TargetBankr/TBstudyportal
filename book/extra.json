@@ -1,0 +1,19 @@
+{
+  "order": ["staff-nurse-2027", "mphw-2027", "radiographer-2027", "draftsman-2027"],
+  "questions": 500,
+  "gaps": {
+    "staff-nurse-2027": [
+      {"chapter": "Medical Surgical Nursing: Renal, Endocrine, Neuro, Ortho", "count": 10, "topics": "Nursing management of adults and elderly with skin disorders and immunological disorders"},
+      {"chapter": "Medical Surgical Nursing: Critical Care and Geriatrics", "count": 12, "topics": "Nursing management of female reproductive (gynaecological) disorders, occupational and industrial disorders, disaster nursing"},
+      {"chapter": "Mental Health Nursing", "count": 12, "topics": "Nursing management of personality, sexual, eating, childhood and adolescent, and organic brain disorders; psychiatric emergencies; community mental health"}
+    ],
+    "mphw-2027": [],
+    "radiographer-2027": [
+      {"chapter": "Radiation Detection, Measurement and Units", "count": 8, "topics": "Pocket dosimeter, radiation survey meter, radiation zone monitor"},
+      {"chapter": "Contrast Media and Special Procedures", "count": 10, "topics": "Contrast studies of gall bladder and biliary ducts, plain (conventional) tomography"}
+    ],
+    "draftsman-2027": [
+      {"chapter": "Carpentry, Doors, Windows and Electrical", "count": 10, "topics": "ITI system, stores procedure, institute rules, safety and general precautions on the shop floor, response to emergencies"}
+    ]
+  }
+}
