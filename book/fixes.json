@@ -34,7 +34,10 @@
    "NCD programme, blindness control, mental health programme, iodine deficiency programme, Anemia Mukt Bharat, JSY, JSSK, PMSMA, RBSK, RKSK, Ayushman Bharat and Ayushman Arogya Mandir, important health days"
   ],
   "11": "Complications of pregnancy and labour, diet, exercise and hygiene education in pregnancy, training of traditional birth attendants (dais), role of health worker in family welfare programme, records and reports",
-  "13": "General rules of first aid, history taking and physical examination, weight and height, types of bandages and their uses, unconsciousness, convulsions, hysteria, foreign bodies in ear, eye, nose and throat, choking and asphyxia, snake and dog bite",
+  "13": [
+   "General rules of first aid, history taking and physical examination, weight and height, types of bandages and their uses, unconsciousness, convulsions, hysteria",
+   "Foreign bodies in ear, eye, nose and throat, choking and asphyxia, snake and dog bite"
+  ],
   "14": "Introduction to psychology, mental health at each life stage from infancy to old age, defence mechanisms, stress, common mental disorders with signs, mental health education",
   "15": "Patient records, admission and discharge procedure, motivation, teaching methods, low cost audio visual aids, assessing community needs, community resources, supplies and equipment",
   "18": [
