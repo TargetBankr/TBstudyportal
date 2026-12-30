@@ -168,7 +168,8 @@ class Gemini:
         from google import genai
         from google.genai import types
         if self._client is None:
-            self._client = genai.Client(api_key=self.api_key)
+            # without a timeout (ms) one stuck request can freeze a whole run
+            self._client = genai.Client(api_key=self.api_key, http_options=types.HttpOptions(timeout=600_000))
         resp = self._client.models.generate_content(
             model=model,
             contents=prompt,
