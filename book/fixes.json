@@ -13,5 +13,123 @@
    "HSG, fistulogram, sinogram, angiography and Seldinger technique. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications"
   ],
   "20": "Room planning and shielding, primary and secondary barriers, workload, use factor, occupancy factor, lead equivalence of protective devices, pocket dosimeter and personnel monitoring"
+ },
+ "mphw-2027": {
+  "1": "Each bone with parts and exam facts: clavicle, scapula, humerus, radius, ulna, carpals, metacarpals, phalanges, hip bone, femur, tibia, fibula, tarsals, metatarsals, skull bones and sutures, ribs and their joints, sternum, vertebrae by region, counts",
+  "2": [
+   "Surface markings: nine abdominal regions and four quadrants with the organs in each. Respiratory organs: nasopharynx, oropharynx, larynx, trachea, bronchi, lungs and lobes, thoracic cavity, pleura and pleural cavity",
+   "Heart position, pericardium, chambers, valves, great vessels, circulation. Digestive organs: oral cavity, tongue, teeth, pharynx, oesophagus, stomach, small intestine, large intestine and parts of colon, liver, gall bladder, pancreas"
+  ],
+  "4": [
+   "Blood composition and blood cells, erythropoiesis, leucopoiesis, thrombopoiesis, blood collection methods, anticoagulants and vacutainer colours, RBC, WBC and platelet counts, DLC, haemoglobin estimation methods, ESR methods, factors and normal values, RBC indices with formulas",
+   "Urine collection, normal constituents, physical and chemical examination tests; stool collection, ova and cysts; CSF physical, chemical, microscopic examination, cell count and staining; semen analysis with normal values"
+  ],
+  "8": [
+   "Carbohydrates, proteins, fats, energy values, balanced diet, fat soluble and water soluble vitamins with deficiency diseases, minerals with deficiency diseases",
+   "Protein energy malnutrition, kwashiorkor and marasmus, anaemia, iodine and vitamin A deficiency, applied nutrition programme, ICDS and mid day meal, nutrition education, diet for pregnant and lactating women and for patients"
+  ],
+  "9": "Concepts of community and community development, home visits and bag technique, home care of the sick, aged and handicapped, family and community structure, social processes and social control, organising care at clinic, school, home and hospital",
+  "10": [
+   "National Health Mission, tuberculosis elimination programme with diagnosis and treatment regimen, leprosy programme, vector borne disease control: malaria, dengue, chikungunya, kala-azar, filariasis, Japanese encephalitis, AIDS control programme",
+   "NCD programme, blindness control, mental health programme, iodine deficiency programme, Anemia Mukt Bharat, JSY, JSSK, PMSMA, RBSK, RKSK, Ayushman Bharat and Ayushman Arogya Mandir, important health days"
+  ],
+  "11": "Complications of pregnancy and labour, diet, exercise and hygiene education in pregnancy, training of traditional birth attendants (dais), role of health worker in family welfare programme, records and reports",
+  "13": "General rules of first aid, history taking and physical examination, weight and height, types of bandages and their uses, unconsciousness, convulsions, hysteria, foreign bodies in ear, eye, nose and throat, choking and asphyxia, snake and dog bite",
+  "14": "Introduction to psychology, mental health at each life stage from infancy to old age, defence mechanisms, stress, common mental disorders with signs, mental health education",
+  "15": "Patient records, admission and discharge procedure, motivation, teaching methods, low cost audio visual aids, assessing community needs, community resources, supplies and equipment",
+  "18": [
+   "Reasoning for recruitment exams: series, coding decoding, analogy, classification, blood relations, direction sense, ranking, each with a solved example",
+   "Arithmetic: number system, LCM and HCF, percentage, ratio, average, profit and loss, simple and compound interest, time and work, time speed distance, each with formula and solved example",
+   "General science: physics, chemistry and biology basics, units, common diseases, vitamins, important discoveries"
+  ]
+ },
+ "draftsman-2027": {
+  "6": "Roof trusses types with spans, roof coverings, pitched and flat roofs, types of floors and flooring, types of stairs with design rules",
+  "7": "Electrical safety and first aid for electric shock, supply systems, wiring tools and materials, ITI training system, stores procedure and trade rules",
+  "10": "Total station parts, coordinate system and traverse; GPS segments, signals, coordinate and time systems, GPS survey methods and errors",
+  "11": [
+   "Highway classification, highway alignment, sight distance, super elevation, gradients and curves, road materials; railway track components and gauges",
+   "Bridge components, IRC loading, types of bridges and culverts, foundations: caissons, cofferdams, wells and piles; substructure and superstructure, tunnel basics"
+  ],
+  "12": "Methods of irrigation, types of canals and canal section, canal lining, weirs and barrages, diversion headworks, types of dams and spillways, reservoir storage zones",
+  "13": "Sewers and their materials and joints, traps, manholes, septic tanks, sewage treatment plant units, systems of sewerage",
+  "14": "Concrete mix design, bar bending schedule and hooks, types of slabs, columns and beams, retaining walls, curing and admixtures",
+  "15": "Tension members and compression members in steel, slenderness ratio, columns and struts, types of beams and supports",
+  "16": "Approximate estimate methods, centre line and long wall short wall methods, earthwork by mid sectional, mean sectional, trapezoidal and prismoidal (Simpson) rules, irregular areas",
+  "17": [
+   "Principles of planning: aspect, prospect, privacy, grouping, roominess, circulation, orientation, lighting and ventilation, drainage and sanitation, building bye-laws, setbacks, FAR, plot coverage",
+   "Planning of residential, public and commercial buildings, minimum room sizes, prefabricated structures, parks and landscaping, earthquake resistant design"
+  ],
+  "19": "Decimals, ratio and proportion, Pythagoras theorem, simple and compound interest, stress strain and elasticity calculations, estimation and costing sums, height and distance, use of scientific calculator",
+  "20": "Temperature scales and conversion, thermal expansion, specific heat and latent heat, properties of materials"
+ },
+ "mechanic-2027": {
+  "1": "Safety when handling fuel spillage, toxic dust disposal, lifting equipment safety and testing, electrical safety, authorisation for road testing",
+  "2": "Marking tools, punches, surface plate, dividers, cleaning tools, screwdrivers, Allen keys, vices and clamps, pliers and cutters, pipe tools, air impact wrench",
+  "3": "Telescopic and bore gauges, straight edge, thread pitch gauge, vacuum gauge, tyre pressure gauge, micrometer and vernier reading with least count",
+  "4": "Screw extractors, lapping methods and abrasives, taps, dies and tap drill size",
+  "5": "Power and energy, multimeter use, wiring and cable colour and size codes, resistors, capacitors, circuit breakers, SMF battery, transformers, thermocouple, diodes and transistors",
+  "6": "FRL unit, pressure relief, non return and flow control valves, gear pumps, single and double acting cylinders, hoists, jacks and stands, vehicle classification",
+  "12": [
+   "Alternator construction and working, rotor, stator, slip rings, rectifier diodes, voltage regulator, charging circuit, charging system faults and tests",
+   "Starter motor types, solenoid, drive mechanism, starting circuit, glow plugs, starting system faults and tests"
+  ],
+  "15": [
+   "Physical and mechanical properties of metals, ferrous and non ferrous metals and alloys with uses, heat treatment processes",
+   "Mass and weight, density, work, power and efficiency, heat and temperature, thermometers, heat transfer, friction, levers, lubricants"
+  ],
+  "18": "Suspension system purpose and types, tyre construction, tyre markings, wheel types, tyre wear patterns, wheel balancing and rotation",
+  "20": "Vehicle sensors, diagnostic trouble codes and OBD, HVAC and air conditioning, vehicle accessories, drive layouts, fuel cell vehicles",
+  "21": "Input and output devices, memory, operating system, MS Word, MS Excel, MS PowerPoint, internet, web browsing, email, uploading and downloading, shortcut keys",
+  "22": [
+   "Haryana geography, rivers, districts and divisions, important places, only stable facts",
+   "Haryana civics and administration, state symbols, formation of state, freedom movement and history, only stable facts"
+  ],
+  "23": [
+   "Reasoning: series, coding decoding, analogy, blood relations, direction sense, each with a solved example",
+   "Maths: number system, ratio, average, percentage, interest, time and work, speed and distance, mensuration with solved examples; general science basics"
+  ]
+ },
+ "fitter-2027": {
+  "1": "Soft skills at work, electrical mains safety, emergency response, health and safety legislation, hot work, confined space work, material handling equipment",
+  "2": "Hermaphrodite caliper, V block, marking table, angle plate, parallel blocks, depth gauge, protractor, marking media",
+  "3": "Honing, lapping, blue matching, surface finish testing, selective assembly, types of files and hacksaw blades",
+  "5": "Plain carbon steels by carbon content, alloying elements and effects, tin, lead, zinc, iron and steel making furnaces",
+  "6": "Standard sheet sizes and BIS specification, shearing machines, tinsmith tools, stakes, trammels, sheet and wire gauges, hot and cold riveting",
+  "7": [
+   "Arc welding equipment, transformer and generator, electrodes and coating, polarity, welding joints and positions, weld defects and remedies, welding safety",
+   "Gas welding and oxy acetylene gas cutting, gas cylinders and colour codes, regulators, types of flames, leftward and rightward technique, MIG, TIG and resistance welding"
+  ],
+  "8": [
+   "Bench, pillar, radial and gang drilling machines, drill holding devices, countersinking, counterboring, reamers, drill troubleshooting, power saw, band saw, circular saw",
+   "Screw thread terminology, BSW, BSF, BSP and metric threads, taps, tap wrenches, dies, tap drill size formula, broken tap removal"
+  ],
+  "9": "Bench and pedestal grinders, types of grinding machines and wheel shapes, wheel mounting and ring test, grinding wheel selection",
+  "10": "Limit, plug, ring, snap, feeler and radius gauges, tolerance terms, BIS and British standard system of limits and fits",
+  "11": "Outside, inside, depth, digital and screw thread micrometers, comparators, reading vernier instruments, care and calibration",
+  "12": [
+   "Lathe parts and their functions, lathe safety, chucks and work holding, facing, plain and step turning, grooving, knurling, boring, parting",
+   "Single point cutting tool angles and nomenclature, HSS and carbide tools, cutting speed, feed and depth of cut with formulas, taper turning methods, Morse taper, thread cutting calculations, coolants"
+  ],
+  "13": [
+   "Purpose and classification of bearings, journal and thrust bearings, bush and split bearings, ball, roller and needle bearings and their designation",
+   "Bearing metals and synthetic bearing materials, bearing fitting and removal methods, lubrication of bearings, faults and causes"
+  ],
+  "14": "Pipe schedules, pipe bending methods, pipe joints, valves and cocks, pipe tools, household plumbing repairs",
+  "16": [
+   "Belts and pulleys, velocity ratio with examples, slip, chain drives, wire rope drives",
+   "Couplings and clutches, keys and key pullers, gear types, gear terminology and formulas, gear maintenance"
+  ],
+  "17": "Direction control, pressure and flow control valves, pneumatic symbols, simple pneumatic circuits, hoses and fittings, faults",
+  "18": "Hydraulic filters, hoses, cavitation, simple hydraulic circuit control",
+  "19": [
+   "Lubricant types and properties, methods of lubrication, preventive, predictive and breakdown maintenance",
+   "Assembly: dowel pins, screws and property classes, torque tools, nuts and locking devices, washers, foundation bolts, templates"
+  ],
+  "21": "Input and output devices, memory, operating system, MS Word, MS Excel, MS PowerPoint, internet, web browsing, email, uploading and downloading, shortcut keys",
+  "23": [
+   "Reasoning: coding decoding, analogy, blood relations, direction sense, each with a solved example",
+   "Maths: number system, average, ratio, profit and loss, interest, speed and distance, mensuration with solved examples; general science: physics, chemistry and biology basics"
+  ]
  }
 }

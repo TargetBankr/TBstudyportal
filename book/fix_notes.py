@@ -37,18 +37,25 @@ Allowed blocks:
 {"type":"warn","items":["..."]}
 {"type":"flow","steps":[["short","short"]]}
 **text** makes bold. No other markup.
-Every string must be written as "English ‖ हिंदी": complete English first, then the same in Hindi (Devanagari, technical terms may stay in English). Do not repeat pure numbers, units or abbreviations."""
+<<LANG>>"""
 
-CHECK = """You are a strict radiography examiner. Below are exam-note sections as JSON.
-Correct every factual error and remove any statement you cannot confirm. Keep the structure, the block types and the "English ‖ हिंदी" format. Do not shorten correct content.
+CHECK = """You are a strict examiner for <<EXAM>>. Below are exam-note sections as JSON.
+Correct every factual error and remove any statement you cannot confirm. Keep the structure, the block types and the language format. Do not shorten correct content.
 <<SECTIONS>>
 Return ONLY JSON: {"sections":[...]}"""
 
 REVISION = """Make the last-night revision sheet for this chapter of <<EXAM>> notes, using only facts in the notes.
 <<NOTES>>
 Exactly 8 groups of 4 short items. Each group title names a real topic. Every item is a real fact with its value or name, never a placeholder.
-Every title and item written as "English ‖ हिंदी" (no ‖ for pure numbers or abbreviations).
+<<LANG>>
 Return ONLY JSON: {"revision":[{"title":"...","items":["..."]}]}"""
+
+
+def lang(cfg):
+    if cfg.get("bilingual"):
+        return ('Every string must be written as "English ‖ हिंदी": complete English first, then the same in Hindi '
+                '(Devanagari, technical terms may stay in English). Do not repeat pure numbers, units or abbreviations.')
+    return f'Write every string in {cfg["language"]}. Do not use the ‖ character.'
 
 
 def bad_revision(rev):
@@ -79,15 +86,15 @@ def sections_from(llm, ch, prompt, least):
 def fix_chapter(llm, cfg, ch, topics):
     for part in [topics] if isinstance(topics, str) else topics or []:  # a list = one request each
         have = "; ".join(s["title"].partition("‖")[0].strip() for s in ch["sections"])
-        new = sections_from(llm, ch, G.fill(ADD, EXAM=cfg["exam"], TITLE=ch["title"], HAVE=have, TOPICS=part), 2)
+        new = sections_from(llm, ch, G.fill(ADD, EXAM=cfg["exam"], TITLE=ch["title"], HAVE=have, TOPICS=part, LANG=lang(cfg)), 2)
         if not new:
             sys.exit(f"chapter {ch['number']}: no usable new sections")
-        checked = sections_from(llm, ch, G.fill(CHECK, SECTIONS=json.dumps(new, ensure_ascii=False)), len(new))
+        checked = sections_from(llm, ch, G.fill(CHECK, EXAM=cfg["exam"], SECTIONS=json.dumps(new, ensure_ascii=False)), len(new))
         if not checked:
             print(f"chapter {ch['number']}: check pass unusable, keeping the unchecked text", flush=True)
         ch = {**ch, "sections": ch["sections"] + (checked or new)}
     for _ in range(3):
-        got = X.patient(llm, G.fill(REVISION, EXAM=cfg["exam"], NOTES=json.dumps(ch["sections"], ensure_ascii=False)), max_out=60000)
+        got = X.patient(llm, G.fill(REVISION, EXAM=cfg["exam"], NOTES=json.dumps(ch["sections"], ensure_ascii=False), LANG=lang(cfg)), max_out=60000)
         rev = got.get("revision") if isinstance(got, dict) else None
         if rev and not bad_revision(rev) and renders({**ch, "revision": rev}):
             return {**ch, "revision": rev}
@@ -95,14 +102,22 @@ def fix_chapter(llm, cfg, ch, topics):
 
 
 def main():
-    name = os.environ.get("BOOK", "").strip() or "radiographer-2027"
+    name = os.environ.get("BOOK", "").strip()
+    # empty (the daily run) = every book in fixes.json, in order; finished ones are skipped
+    for n in [name] if name else json.loads((HERE / "fixes.json").read_text()):
+        if not fix_book(n):
+            break
+
+
+def fix_book(name):
+    """False when the Gemini quota ran out."""
     cfg = json.loads((HERE / "books" / f"{name}.json").read_text())
     fixes = json.loads((HERE / "fixes.json").read_text()).get(name, {})
     pid = cfg["id"]
     if not B.KEY:
         sys.exit("SUPABASE_SECRET_KEY is not set")
     if X.load(f"book-build/{pid}/fixed/done.json"):
-        print(f"{pid}: notes already fixed. Nothing to do."); return
+        print(f"{pid}: notes already fixed. Nothing to do."); return True
     keys = B.gemini_keys() or sys.exit("No GEMINI_API_KEY secret is set")
     llm = B.Rotating(keys, os.environ.get("QBANK_MODEL") or "gemini-2.5-flash")
 
@@ -119,7 +134,7 @@ def main():
                 try:
                     ch = fix_chapter(llm, cfg, ch, topics)
                 except QuotaExhausted:
-                    print("::notice::Gemini quota used up for today. Progress is saved; the next run continues."); return
+                    print("::notice::Gemini quota used up for today. Progress is saved; the next run continues."); return False
                 except (RuntimeError, SystemExit) as e:
                     print(f"::warning::chapter {n} failed: {str(e)[:120]}", flush=True)
                     failed.append(n); continue
@@ -139,6 +154,7 @@ def main():
         B.upload("paid-files", live, pdf.read_bytes(), "application/pdf")
     X.save(f"book-build/{pid}/fixed/done.json", {"done": True})
     print(f"::notice::{pid}: fixed notes are live.")
+    return True
 
 
 if __name__ == "__main__":

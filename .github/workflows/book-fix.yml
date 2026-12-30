@@ -8,7 +8,7 @@ on:
         type: string
         default: "radiographer-2027"
   schedule:
-    # 16:10 IST daily. Resumes an unfinished fix; does nothing once done.
+    # 16:10 IST daily. Resumes unfinished fixes for every book in fixes.json; does nothing once done.
     - cron: "40 10 * * *"
 
 permissions:
