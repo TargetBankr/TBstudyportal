@@ -1,0 +1,13 @@
+{
+ "radiographer-2027": {
+  "3": "Individual bones with parts and radiographic landmarks: clavicle, scapula, humerus, radius, ulna, carpals, hip bone, femur, tibia, fibula, patella, tarsals, ribs, sternum, vertebrae, skull bones including temporal bone",
+  "8": "Fluoroscopy, image intensifier construction and working, flat panel fluoroscopy, beam quality and HVL, filters",
+  "9": "Film layers and types, latent image, characteristic curve, density, contrast, speed, latitude, cassettes, intensifying screens and phosphors, screen care and faults, film storage",
+  "10": "Darkroom design and safelight, developer and fixer constituents with their functions, manual processing steps with time and temperature, automatic processor systems and replenishment, silver recovery, film faults with causes and remedies",
+  "12": "Upper limb and lower limb positioning, one table per region giving projection, patient position, central ray, FFD and structures shown, plus special views",
+  "16": "CT generations, gantry, X-ray tube, detectors, pitch, reconstruction, Hounsfield values of tissues, windowing, spiral and multislice CT, artefacts with remedies, contrast CT, dose",
+  "17": "MRI T1 and T2, pulse sequences, MRI safety and contraindications, gadolinium; ultrasound physics, piezoelectric effect, transducer construction and types, frequency and resolution, A B and M modes, Doppler, ultrasound artefacts, patient preparation",
+  "18": "Contrast reactions and emergency management, barium swallow, meal, follow through and enema, cholangiography including T-tube, PTC, ERCP and MRCP, IVU, MCU, retrograde urethrography, HSG, fistulogram, sinogram, angiography and Seldinger technique. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications",
+  "20": "Room planning and shielding, primary and secondary barriers, workload, use factor, occupancy factor, lead equivalence of protective devices, pocket dosimeter and personnel monitoring"
+ }
+}
