@@ -26,7 +26,7 @@ Chapter: <<TITLE>>. The chapter already has these sections: <<HAVE>>
 Write the missing detail on: <<TOPICS>>
 Cover every item listed, with exam-useful facts (values, names, steps). Use only standard textbook-correct facts; leave out anything you are unsure of.
 Return ONLY JSON: {"sections":[{"title":"...","blocks":[...]}]}
-Write 5-9 sections.
+Write 3-7 sections.
 Allowed blocks:
 {"type":"p","text":"..."}
 {"type":"h3","text":"..."}
@@ -77,9 +77,9 @@ def sections_from(llm, ch, prompt, least):
 
 
 def fix_chapter(llm, cfg, ch, topics):
-    if topics:
+    for part in [topics] if isinstance(topics, str) else topics or []:  # a list = one request each
         have = "; ".join(s["title"].partition("‖")[0].strip() for s in ch["sections"])
-        new = sections_from(llm, ch, G.fill(ADD, EXAM=cfg["exam"], TITLE=ch["title"], HAVE=have, TOPICS=topics), 4)
+        new = sections_from(llm, ch, G.fill(ADD, EXAM=cfg["exam"], TITLE=ch["title"], HAVE=have, TOPICS=part), 2)
         if not new:
             sys.exit(f"chapter {ch['number']}: no usable new sections")
         checked = sections_from(llm, ch, G.fill(CHECK, SECTIONS=json.dumps(new, ensure_ascii=False)), len(new))

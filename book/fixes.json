@@ -7,7 +7,11 @@
   "12": "Upper limb and lower limb positioning, one table per region giving projection, patient position, central ray, FFD and structures shown, plus special views",
   "16": "CT generations, gantry, X-ray tube, detectors, pitch, reconstruction, Hounsfield values of tissues, windowing, spiral and multislice CT, artefacts with remedies, contrast CT, dose",
   "17": "MRI T1 and T2, pulse sequences, MRI safety and contraindications, gadolinium; ultrasound physics, piezoelectric effect, transducer construction and types, frequency and resolution, A B and M modes, Doppler, ultrasound artefacts, patient preparation",
-  "18": "Contrast reactions and emergency management, barium swallow, meal, follow through and enema, cholangiography including T-tube, PTC, ERCP and MRCP, IVU, MCU, retrograde urethrography, HSG, fistulogram, sinogram, angiography and Seldinger technique. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications",
+  "18": [
+   "Contrast reactions and emergency management; barium swallow, meal, follow through and enema. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications",
+   "Cholangiography including T-tube, PTC, ERCP and MRCP; IVU, MCU, retrograde urethrography. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications",
+   "HSG, fistulogram, sinogram, angiography and Seldinger technique. For each procedure: indications, contraindications, preparation, contrast, technique, films, complications"
+  ],
   "20": "Room planning and shielding, primary and secondary barriers, workload, use factor, occupancy factor, lead equivalence of protective devices, pocket dosimeter and personnel monitoring"
  }
 }
