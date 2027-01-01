@@ -192,19 +192,51 @@ def screenshots(cfg, pdf_path):
     return urls
 
 
-def demo_html(cfg, ch1):
-    """Chapter 1 with clickable links to the product page: after the cover and at the end."""
+def saved(path):
+    raw = call("GET", f"/storage/v1/object/authenticated/paid-files/{path}", missing_ok=True)
+    return json.loads(raw) if raw else None
+
+
+def latest_chapters(cfg):
+    """Every chapter as the buyer gets it today: the fixed copy where the notes fix wrote one."""
+    pid, out = cfg["id"], []
+    for n in range(1, len(cfg["chapters"]) + 1):
+        ch = saved(f"book-build/{pid}/fixed/ch{n:02d}.json") or saved(f"book-build/{pid}/ch{n:02d}.json")
+        if ch is None:
+            sys.exit(f"{pid}: saved chapter {n} is missing")
+        out.append(ch)
+    return out
+
+
+def whats_new(pid):
+    """Only claims what is really in the paid files."""
+    notes = []
+    if saved(f"book-build/{pid}/fixed/done.json"):
+        notes.append("Notes updated: December 2026")
+    row = rest("GET", f"product_files?product_id=eq.{urllib.parse.quote(pid)}&select=paid_files")
+    if row and any("important-questions" in f["path"] for f in row[0]["paid_files"] or []):
+        notes.append("New: 500 Important Questions added")
+    return notes
+
+
+def demo_html(cfg, chapters, updates=()):
+    """Cover, product link, index of every chapter, then chapter 1 and the link again."""
     url = f"https://target1st.in/products/{cfg['id']}/"
     price = cfg["product"]["price"]
+    new = "".join(f" · {u}" for u in updates)
     def cta(head, sub):
         return (f'<a class="cta" href="{url}"><b>{head}</b><span>{sub}</span>'
                 f'<i>Get the full PDF for ₹{price} →</i></a>')
-    demo = [{**ch1, "mcqs": ch1["mcqs"][:10], "book_tag": "Free sample: Chapter 1"}]
+    demo = [{**chapters[0], "mcqs": chapters[0]["mcqs"][:10], "book_title": cfg["book_title"],
+             "book_tag": "Free sample: Chapter 1" + new}]
     doc = R.build_html(demo, cfg["theme"])
-    first = cta("यह free preview है: Chapter 1", f"Full PDF में {len(cfg['chapters'])} chapters, practice MCQs explanations के साथ और {cfg['mocks']} full mock tests")
-    last = cta("Chapter 1 अच्छा लगा?", f"बाकी {len(cfg['chapters']) - 1} chapters और {cfg['mocks']} full mock tests भी इसी तरह हैं")
+    first = cta("यह free preview है: Chapter 1", f"Full PDF में {len(chapters)} chapters, practice MCQs explanations के साथ और {cfg['mocks']} full mock tests{new}")
+    last = cta("Chapter 1 अच्छा लगा?", f"बाकी {len(chapters) - 1} chapters और {cfg['mocks']} full mock tests भी इसी तरह हैं")
+    rows = "".join(f'<li><em>{i:02d}</em>{R.t(c["title"])}</li>' for i, c in enumerate(chapters, 1))
+    index = (f'<div class="band brk"><b>Index: Full Book</b><span>{len(chapters)} chapters + {cfg["mocks"]} mock tests · '
+             f'Chapter 1 इस preview में free है</span></div><ol class="toc">{rows}</ol>')
     mark = '<section class="opener">'
-    doc = doc.replace(mark, f'<div class="ctapage">{first}</div>' + mark, 1)
+    doc = doc.replace(mark, f'<div class="ctapage">{first}</div>' + index + mark, 1)
     return doc + f'<div class="ctapage">{last}</div>'
 
 
@@ -213,13 +245,14 @@ def main():
     if not KEY:
         sys.exit("SUPABASE_SECRET_KEY is not set. Add it in GitHub: Settings > Secrets and variables > Actions.")
     pid = cfg["id"]
-    if os.environ.get("DEMO_ONLY") == "true":  # rebuild only the free preview; paid files and listing untouched
-        raw = call("GET", f"/storage/v1/object/authenticated/paid-files/book-build/{pid}/ch01.json")
+    if os.environ.get("DEMO_ONLY") == "true":  # rebuild the free preview and its page images; paid files and text untouched
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "demo.pdf"
-            R.make_pdf(out, demo_html(cfg, json.loads(raw)))
+            R.make_pdf(out, demo_html(cfg, latest_chapters(cfg), whats_new(pid)))
             upload("paid-files", f"demo/{pid}.pdf", out.read_bytes(), "application/pdf")
-        print("::notice::Free preview PDF rebuilt with product links."); return
+            shots = screenshots(cfg, out)
+        rest("PATCH", f"products?id=eq.{urllib.parse.quote(pid)}", {"screenshots": shots})
+        print(f"::notice::{pid}: free preview rebuilt ({len(shots)} page images)."); return
     q = urllib.parse.quote(pid)
     existing = rest("GET", f"products?id=eq.{q}&select=status,has_file")
     if existing and (existing[0]["status"] != "draft" or existing[0]["has_file"]):
@@ -237,7 +270,7 @@ def main():
         t = Path(tmp)
         R.make_pdf(t / "notes.pdf", R.build_html(book, cfg["theme"]))
         R.make_pdf(t / "mocks.pdf", R.build_mocks_html(cfg, mocks))
-        R.make_pdf(t / "demo.pdf", demo_html(cfg, book[0]))
+        R.make_pdf(t / "demo.pdf", demo_html(cfg, book))
         files = [{"path": f"paid/{pid}-notes.pdf", "label": "Notes + MCQs"},
                  {"path": f"paid/{pid}-mocks.pdf", "label": f"{cfg['mocks']} Mock Tests"}]
         upload("paid-files", files[0]["path"], (t / "notes.pdf").read_bytes(), "application/pdf")

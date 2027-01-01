@@ -6,8 +6,6 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 one = os.environ.get("BOOK", "").strip()
-if os.environ.get("DEMO_ONLY") == "true" and not one:
-    sys.exit("demo_only needs a book name")
 books = [here / "books" / f"{one}.json"] if one else sorted((here / "books").glob("*.json"))
 failed = []
 for b in books:
