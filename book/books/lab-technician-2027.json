@@ -1,0 +1,211 @@
+{
+ "id": "hssc-lab-technician-2027",
+ "exam": "HSSC Lab Technician 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Advt. 07/2027, official Group-2 syllabus. Hindi + English terms में।",
+ "theme": "teal",
+ "language": "Hindi in Devanagari with technical terms in English",
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Anatomy: Skeleton",
+   "focus": "Bones of upper limb, lower limb, skull with sutures, ribs and thorax, vertebral column"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Anatomy: Systems, Muscles and Surface Markings",
+   "focus": "Abdominal regions, hip quadrants, respiratory, circulatory, digestive, reproductive and excretory organs, liver, spleen, gall bladder, muscle origin, insertion and function"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Physiology: Physico-chemical Laws and Organ Systems",
+   "focus": "Diffusion, osmosis, filtration, dialysis, surface tension, adsorption, colloids, cardiovascular, respiratory, digestive, excretory, reproductive, endocrine and lymphatic systems"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Physiology: Blood, CSF and Special Senses",
+   "focus": "Composition and functions of blood, formation of blood cells, clotting mechanism, cerebrospinal fluid, hearing, taste, smell, touch and sight"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Pathology: Cell, Inflammation and Neoplasia",
+   "focus": "Cell in health and disease, acute and chronic inflammation, fluid and electrolyte derangement, shock, ischaemia, infection, neoplasia"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Haematology",
+   "focus": "Erythropoiesis, leucopoiesis, thrombopoiesis, blood collection, anticoagulants, haemocytometer, RBC, WBC and platelet counts, DLC, staining, haemoglobin estimation methods, ESR, red cell indices"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Blood Groups and Blood Banking",
+   "focus": "ABO and Rh systems, antigens and antibodies, inheritance, donor selection and screening, blood collection, anticoagulants, storage of blood and storage changes"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Body Fluid Examination",
+   "focus": "Urine, stool, CSF, pleural and ascitic fluid, semen analysis: collection, physical, chemical and microscopic examination"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Biochemistry: Solutions, Glassware and Instruments",
+   "focus": "Atomic, molecular and equivalent weight, acids and bases, percent, molar, normal and buffer solutions, organic compounds, pH and indicators, glassware, balance, centrifuge, incubator, water bath, colorimeter, flame photometer, specimen preservation, lab records"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Biochemistry: Carbohydrates, Proteins, Lipids and Enzymes",
+   "focus": "Glucose estimation, proteins, amino acids, albumin globulin ratio, hormones, enzymes SGOT, SGPT, ALP, ACP, amylase, LDH, CPK, lipid profile"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Biochemistry: Kidney Function, Electrolytes and Genetics",
+   "focus": "Urea, uric acid, creatinine, sodium, potassium, calcium, chloride, phosphorus, DNA, RNA, transcription, translation, genetic disorders"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Microbiology: Equipment, Sterilisation and Sample Collection",
+   "focus": "History of microbiology, microscope, autoclave, hot air oven, anaerobic jar, sterilisation and disinfection methods and controls, collection and transport of clinical samples"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Bacteriology, Staining and Culture",
+   "focus": "Bacterial classification, morphology, cell structure, growth and nutrition, Gram, Ziehl-Neelsen, Albert, spore and negative stains, culture media, inoculation, antibiotic sensitivity, anaerobic culture"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Virology, Parasitology and Mycology",
+   "focus": "Virus properties, diseases and transmission, tissue and egg culture, Entamoeba, Giardia, Trichomonas, Leishmania, tapeworms, flukes, nematodes, fungal structure and classification"
+  },
+  {
+   "group": "subject",
+   "mock": 25,
+   "title": "Immunology and Serology",
+   "focus": "Immunity, antigens, immunoglobulins, antigen antibody reactions, hypersensitivity, CRP, Brucella agglutination, ASO, cold agglutination, VDRL, TPHA, ELISA, RIA, serotyping, vaccines and immunisation"
+  },
+  {
+   "group": "computer",
+   "mock": 52,
+   "title": "Computer Skills",
+   "focus": "Computer fundamentals and terminology, MS Word, Excel, PowerPoint, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Haryana GK",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ],
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "name": "HSSC Lab Technician 2027 Complete Notes + MCQs + 5 Mock Tests",
+  "icon": "🔬",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 99,
+  "original_price": 199,
+  "discount": "50% OFF",
+  "short_desc": "HSSC Lab Technician के लिए notes, MCQs with explanations और 5 full mock tests.",
+  "description": "HSSC Lab Technician (Advt. 07/2027, Group-2) के official syllabus पर बनी PDF. हर chapter में Hindi + English terms में notes, memory tricks, practice MCQs with explanations और 1-page revision. अंत में 5 full-length mock tests answer keys के साथ. Current affairs शामिल नहीं हैं.",
+  "features": [
+   "18 chapters on the official Group-2 syllabus",
+   "{practice} practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "meta_description": "HSSC Lab Technician 2027 notes PDF with {practice} MCQs, explanations and 5 mock tests on the official Group-2 syllabus. Hindi + English.",
+  "article_title": "HSSC Lab Technician 2027: Notes, MCQs and Mock Tests",
+  "article_intro": "The HSSC Lab Technician 2027 written exam (Advt. 07/2027) has 100 questions in 1 hour 45 minutes, with a tentative weightage of 70% subject, 10% computer and 20% general awareness. This PDF follows the same split. Current affairs are not included.",
+  "faq": [
+   {
+    "q": "Which language is it in?",
+    "a": "Notes are in Hindi with technical terms in English. Questions are in English with a Hinglish line."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   },
+   {
+    "q": "Is there negative marking?",
+    "a": "Not for a wrong answer. But a question left blank without filling the fifth circle loses one mark."
+   },
+   {
+    "q": "When is the last date to apply?",
+    "a": "23 January 2027. Applications open on 11 January 2027."
+   }
+  ],
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Advertisement",
+    "value": "07/2027, Group-2"
+   },
+   {
+    "label": "Vacancies",
+    "value": "86 (Lab Technician + Lab Assistant)"
+   },
+   {
+    "label": "Paper",
+    "value": "100 MCQs, 1 hr 45 min"
+   },
+   {
+    "label": "Apply",
+    "value": "11 to 23 January 2027"
+   },
+   {
+    "label": "Exam date",
+    "value": "Not announced"
+   }
+  ],
+  "marks_distribution": [
+   {
+    "label": "Subject",
+    "value": "70% (tentative)"
+   },
+   {
+    "label": "Computer",
+    "value": "10% (tentative)"
+   },
+   {
+    "label": "General awareness + Haryana",
+    "value": "20% (tentative)"
+   }
+  ]
+ }
+}

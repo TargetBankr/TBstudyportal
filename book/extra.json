@@ -1,5 +1,5 @@
 {
-  "order": ["staff-nurse-2027", "mphw-2027", "radiographer-2027", "draftsman-2027"],
+  "order": ["staff-nurse-2027", "mphw-2027", "radiographer-2027", "draftsman-2027", "lab-technician-2027", "ot-assistant-2027"],
   "questions": 500,
   "gaps": {
     "staff-nurse-2027": [
@@ -8,6 +8,8 @@
       {"chapter": "Mental Health Nursing", "count": 12, "topics": "Nursing management of personality, sexual, eating, childhood and adolescent, and organic brain disorders; psychiatric emergencies; community mental health"}
     ],
     "mphw-2027": [],
+    "lab-technician-2027": [],
+    "ot-assistant-2027": [],
     "radiographer-2027": [
       {"chapter": "Radiation Detection, Measurement and Units", "count": 8, "topics": "Pocket dosimeter, radiation survey meter, radiation zone monitor"},
       {"chapter": "Contrast Media and Special Procedures", "count": 10, "topics": "Contrast studies of gall bladder and biliary ducts, plain (conventional) tomography"}
