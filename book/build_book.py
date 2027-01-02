@@ -8,7 +8,7 @@ bucket, so a run that hits the Gemini quota picks up where it stopped. Nothing p
 written to the repo, to artifacts or to the logs (this repo may be public).
 It only ever creates a draft. A product that is no longer a draft is never touched.
 """
-import io, json, os, random, sys, tempfile, types, urllib.error, urllib.parse, urllib.request
+import io, json, os, random, re, sys, tempfile, types, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -115,13 +115,31 @@ class Rotating(Gemini):
                 print(f"    {use} keeps failing, switching to {self.models[nxt]}", flush=True)
 
 
+def mix_options(ch):
+    """Spread the correct answer over A-D. Runs once per chapter; the saved copy is marked."""
+    if ch.get("shuffled"):
+        return False
+    for q in ch["mcqs"]:
+        if re.search(r"(?i)(\boption|विकल्प)\s*\(?[A-D]\b", q.get("explanation", "")):
+            continue  # the explanation names a letter, so moving the options would break it
+        right = q["options"][G.LETTERS.index(q["answer"])]
+        opts = q["options"][:]
+        random.Random(q["q"]).shuffle(opts)
+        q["options"], q["answer"] = opts, G.LETTERS[opts.index(right)]
+    ch["shuffled"] = True
+    return True
+
+
 def get_chapters(cfg, llm):
     done, failed = [], []
     for n, spec in enumerate(cfg["chapters"], 1):
         key = f"book-build/{cfg['id']}/ch{n:02d}.json"
         raw = call("GET", f"/storage/v1/object/authenticated/paid-files/{key}", missing_ok=True)
         if raw:
-            done.append(json.loads(raw)); print(f"chapter {n}: already done"); continue
+            ch = json.loads(raw)
+            if mix_options(ch):
+                upload("paid-files", key, json.dumps(ch, ensure_ascii=False).encode(), "application/json")
+            done.append(ch); print(f"chapter {n}: already done"); continue
         want = cfg["practice_per_chapter"] + spec["mock"]
         print(f"chapter {n}: writing ({want} MCQs)", flush=True)
         a = types.SimpleNamespace(exam=cfg["exam"], title=spec["title"], focus=spec["focus"],
@@ -147,6 +165,7 @@ def get_chapters(cfg, llm):
         if best is None or len(best["mcqs"]) < cfg["practice_per_chapter"]:
             print(f"chapter {n}: failed for now, moving on to the next one", flush=True)
             failed.append(n); continue
+        mix_options(best)
         upload("paid-files", key, json.dumps(best, ensure_ascii=False).encode(), "application/json")
         done.append(best)
     if failed:

@@ -78,13 +78,13 @@
    "group": "subject",
    "mock": 27,
    "title": "Anaesthesia Equipment",
-   "focus": "Anaesthesia machine, gas cylinders and colour coding, breathing circuits, airways, laryngoscope, endotracheal tubes"
+   "focus": "Anaesthesia machine, gas cylinders and colour coding, breathing circuits, airways, laryngoscope, endotracheal tubes, syringes and needles, monitoring equipment"
   },
   {
    "group": "subject",
    "mock": 27,
    "title": "Resuscitation and Emergencies",
-   "focus": "CPR, airway management, defibrillator, shock, oxygen therapy, emergency drugs, complications in the operation theatre"
+   "focus": "CPR, airway management, defibrillator, shock, oxygen therapy, artificial respiration, care of the unconscious patient, emergency drugs, complications in the operation theatre"
   },
   {
    "group": "subject",
