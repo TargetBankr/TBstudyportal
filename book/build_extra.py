@@ -73,11 +73,16 @@ def batch(llm, exam, title, topics, need, seen, recent, lang=None):
     cand, local, why = [], [], {"invalid": 0, "repeat": 0}
     got_rows = G.rows(raw, "questions")
     for r in got_rows:
+        opts = r.get("options")
+        if isinstance(opts, dict):  # some models answer {"A": ..}
+            r = {**r, "options": [opts.get(x, "") for x in LETTERS]}
         it = clean_item({**r, "explanation": ""})
         hi = " ".join(str(r.get("q_hi", "")).split())
         expl = " ".join(str(r.get("explanation", "")).split())[:600]
         if not it or not re.search("[\u0900-\u097f]", hi) or re.search(r"(?i)\boption\s*\(?[A-D]\b", expl):
             why["invalid"] += 1
+            if why["invalid"] == 1:  # shape only, never content
+                print(f"    rejected: fields {sorted(map(str, r))[:8]}, cleaned={bool(it)}, hindi={bool(re.search('[' + chr(0x900) + '-' + chr(0x97f) + ']', hi))}", flush=True)
             continue
         if repeated(it["q"], seen + local):
             why["repeat"] += 1

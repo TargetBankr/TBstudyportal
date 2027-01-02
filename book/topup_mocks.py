@@ -37,6 +37,8 @@ def fill(llm, cfg, chapters, mocks):
         seen += [X.tokens(q["q"]) for q in (X.load(f"book-build/{pid}/extra/ch{n:02d}.json") or {}).get("mcqs", [])]
     seen += [X.tokens(q["q"]) for qs in pool.values() for q in qs]
     lang = G.BI_MCQ if cfg.get("bilingual") else cfg.get("mcq_language") or G.DEFAULT_MCQ_LANG
+    lang += (' Use exactly these fields: q, q_hi, options (a list of 4 strings), answer (one letter A-D), explanation.'
+             ' q_hi is compulsory and must be in Devanagari script.')
     for g in want:
         need = sum(s[g] for s in short)
         have = pool.setdefault(g, [])
