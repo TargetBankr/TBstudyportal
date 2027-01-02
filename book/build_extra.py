@@ -67,8 +67,8 @@ def patient(llm, *args, **kwargs):
     return llm.ask_json(*args, **kwargs)
 
 
-def batch(llm, exam, title, topics, need, seen, recent):
-    raw = patient(llm, G.fill(PROMPT, EXAM=exam, TITLE=title, TOPICS=topics, MCQLANG=G.BI_MCQ,
+def batch(llm, exam, title, topics, need, seen, recent, lang=None):
+    raw = patient(llm, G.fill(PROMPT, EXAM=exam, TITLE=title, TOPICS=topics, MCQLANG=lang or G.BI_MCQ,
                               N=min(need + 5, 30), AVOID="\n".join(recent) or "(none)"), max_out=60000)
     cand, local, why = [], [], {"invalid": 0, "repeat": 0}
     got_rows = G.rows(raw, "questions")

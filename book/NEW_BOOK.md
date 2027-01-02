@@ -15,6 +15,7 @@ Subhu gives an exam name. Do all of this without asking him for more, unless the
 6. He reviews and taps Live. `seo-rebuild.yml` in the Target1st.in repo then creates the SEO page within about 2 hours.
 
 Rules
+- Every mock must have the full 100 questions. The builder fills any shortfall itself; `book-topup.yml` checks listed books daily.
 - Never set a product live; that is his step. The builder never touches a non-draft product.
 - This repo may be public: never commit generated chapters or PDFs, never print them in logs.
 - Don't use admin's Gemini fill for topic breakdown on these products; the builder writes it from the chapters.

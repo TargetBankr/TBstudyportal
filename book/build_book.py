@@ -285,6 +285,11 @@ def main():
         print("::notice::Gemini quota used up for today. Finished chapters are saved; the next scheduled run continues."); return
 
     book, mocks = split(cfg, chapters)
+    import topup_mocks  # imported here because it imports this file
+    try:
+        topup_mocks.fill(llm, cfg, chapters, mocks)  # no mock goes out short of 100
+    except QuotaExhausted:
+        print("::notice::Gemini quota used up while filling the mocks; the next scheduled run continues."); return
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         R.make_pdf(t / "notes.pdf", R.build_html(book, cfg["theme"]))
