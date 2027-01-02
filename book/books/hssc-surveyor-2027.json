@@ -1,0 +1,191 @@
+{
+ "id": "hssc-surveyor-2027",
+ "exam": "HSSC Surveyor 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Agriculture + Irrigation, categories 28 and 29. Full English + हिंदी.",
+ "theme": "teal",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Safety, Trade and Survey Instruments",
+   "focus": "Workplace safety precautions, surveyor trade, instruments used by a surveyor, their types and uses"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Drawing, Scales and Geometric Construction",
+   "focus": "Lettering and stencils, scales and their principles, construction of lines, angles, triangles, quadrilaterals and circles"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Survey Fundamentals",
+   "focus": "Classification of surveys, accuracy and speed in field and office work, common terms, conventional signs, symbols and legends"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Chain Surveying",
+   "focus": "Linear measuring instruments, types of chains, principles, field book, check lines, offsets, town traversing, obstacles, errors and remedies, inking and colouring"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Compass Surveying",
+   "focus": "Magnetic needle, compass types and adjustments, bearings and angles, meridians, declination, local attraction, traversing, closing error adjustment, testing"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Plane Table Surveying",
+   "focus": "Merits and demerits, equipment, methods, errors, clinometer and alidade"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Levelling",
+   "focus": "Levels and staves, terms, permanent adjustments, booking and reduction of levels, reciprocal levelling, curvature and refraction, errors, field book problems"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Contouring, Sectioning and Earthwork",
+   "focus": "Contours, purpose and steps of sectioning, choice of scale, formation level, prismoidal formula, boning rods and ghat tracer"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Road Location and Alignment",
+   "focus": "Route survey, reconnaissance, preliminary and final location, alignment, gradient, camber, curves, superelevation, types of road surface"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Theodolite Surveying",
+   "focus": "Setting up, horizontal angle measurement, repetition and reiteration, setting out lines, instrumental errors, care"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Traversing and Triangulation",
+   "focus": "Traverse methods and plotting, closed and open traverse, traverse table, omitted measurements, base line, triangulation calculations and checks"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Arithmetic, Algebra and Logarithms",
+   "focus": "Fractions and decimals, algebraic formulae, factorisation, simple, simultaneous and quadratic equations, indices, surds, linear graphs, log tables"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Geometry, Units and Mensuration",
+   "focus": "Properties and areas of triangles, quadrilaterals, polygons, circles, sectors and segments, Simpson's rule, unit conversions, surface area and volume of solids"
+  },
+  {
+   "group": "subject",
+   "mock": 27,
+   "title": "Trigonometry and Heights",
+   "focus": "Trigonometric ratios, solution of triangles, trigonometric tables, height and distance problems"
+  },
+  {
+   "group": "computer",
+   "mock": 52,
+   "title": "Computer Skills",
+   "focus": "Computer terminology, software, MS Word, Excel, PowerPoint, operating system, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Haryana GK",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ],
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "icon": "📐",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 99,
+  "original_price": 199,
+  "discount": "50% OFF",
+  "features": [
+   "17 chapters on the HSSC syllabus (Advt. 06/2027)",
+   "720 practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "English + Hindi, both in full",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "marks_distribution": [
+   {
+    "label": "Subject",
+    "value": "70%"
+   },
+   {
+    "label": "Computer",
+    "value": "10%"
+   },
+   {
+    "label": "General awareness, reasoning, maths, science, Haryana",
+    "value": "20%"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Which syllabus does it follow?",
+    "a": "The subject syllabus in Advt. 06/2027, which HSSC marks as tentative."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   }
+  ],
+  "article_intro": "The HSSC Surveyor 2027 written exam gives 70% weight to the subject, 10% to computer and 20% to general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests.",
+  "name": "HSSC Surveyor 2027 Notes + MCQs + 5 Mock Tests",
+  "short_desc": "HSSC Surveyor (Agriculture + Irrigation) के लिए bilingual notes, MCQs और 5 mock tests.",
+  "description": "HSSC Surveyor (Advt. 06/2027, categories 28 and 29) के syllabus पर बनी PDF. हर chapter में English + Hindi notes, memory tricks, practice MCQs with explanations और 1-page revision. अंत में 5 mock tests answer keys के साथ.",
+  "meta_description": "HSSC Surveyor 2027 notes PDF with 720 MCQs, explanations and 5 mock tests on the Advt 06/2027 syllabus. English + Hindi. Instant email delivery.",
+  "article_title": "HSSC Surveyor 2027: Notes, MCQs and Mock Tests",
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Post",
+    "value": "Surveyor (Advt. 06/2027, Cat. 28 and 29)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "39"
+   }
+  ]
+ }
+}

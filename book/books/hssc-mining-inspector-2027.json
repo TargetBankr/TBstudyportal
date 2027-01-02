@@ -1,0 +1,215 @@
+{
+ "id": "hssc-mining-inspector-2027",
+ "exam": "HSSC Mining Inspector 2027",
+ "book_title": "Complete Notes + MCQs",
+ "book_tag": "Mining Inspector and Sectional Officer (Geology). Full English + हिंदी.",
+ "theme": "red",
+ "language": "English and Hindi, both in full",
+ "bilingual": true,
+ "practice_per_chapter": 40,
+ "mocks": 5,
+ "chapters": [
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Earth System and Essentials of Geology",
+   "focus": "Scope of geology, Earth in the solar system, origin and structure of Earth, magnetic field, plate tectonics, atmosphere, oceans, continents, soil, radiometric dating"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Mineralogy and Crystallography",
+   "focus": "Crystal symmetry and projections, rock forming minerals, mineral properties and structures, optical mineralogy"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Geochemistry and Earth's Interior",
+   "focus": "Abundance and origin of elements, geochemical classification, layered Earth, accretion and differentiation, element transport, isotopes"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Structural Geology",
+   "focus": "Stress and strain, rock deformation, folds, foliation and lineation, joints and faults, topography and structure"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Igneous Petrology",
+   "focus": "Forms of igneous bodies, phase diagrams, petrogenesis, magmatism in tectonic settings"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Sedimentary Petrology",
+   "focus": "Origin and granulometry, sedimentary structures, depositional environments, transport, heavy minerals, palaeocurrents, carbonates, diagenesis"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Metamorphic Petrology",
+   "focus": "Controls and types of metamorphism, facies and grades, tectonism, migmatites, rock associations"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Palaeontology",
+   "focus": "Fossilisation, fossil record, taxonomy, invertebrates, vertebrates, palaeobotany, Gondwana flora, stratigraphic use of fossils"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Hydrogeology",
+   "focus": "Groundwater, flow, well hydraulics, exploration, water chemistry, management, rainwater harvesting, artificial recharge"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Economic Geology",
+   "focus": "Ore and gangue, ore forming processes, ore textures, grade and reserve estimation, metallic and non-metallic deposits of India"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Exploration Geology",
+   "focus": "Mineral resources, prospecting, data evaluation, drilling and logging, reserve estimation and errors"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Fuel Geology",
+   "focus": "Coal, petroleum, reservoirs and traps, gas hydrates, other fuels, nuclear fuel"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Geomorphology and River Science",
+   "focus": "Endogenic and exogenic processes, geoid, hypsometry, landforms, Indian geomorphology, wind, glacial and river features, river basins, drainage, Saraswati palaeochannels in Haryana, fluvial hazards"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Engineering Geology",
+   "focus": "Site investigation, rock properties, RQD, RSR, RMR, Q system, dams, tunnels, landslides, foundation treatment"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Remote Sensing and GIS",
+   "focus": "Photogeology, remote sensing, IRS imagery, GIS, datum and map projections, spatial data models, DEM, GPS"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Geophysics and Climate",
+   "focus": "General and exploration geophysics, field methods and anomalies, climate system, heat budget, orbital cycles, monsoons"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Earth Resources",
+   "focus": "Mineral, energy and water resources, renewable and non-renewable energy, fuel cells, groundwater and mineral resources of Haryana"
+  },
+  {
+   "group": "subject",
+   "mock": 21,
+   "title": "Natural Hazards and Disaster Management",
+   "focus": "Lithospheric, atmospheric and hydrospheric hazards, management and mitigation, legislation, hazard mapping, GIS monitoring, earthquake zones, floods, drought and waterlogging in Haryana"
+  },
+  {
+   "group": "computer",
+   "mock": 52,
+   "title": "Computer Skills",
+   "focus": "Computer terminology, software, MS Word, Excel, PowerPoint, operating system, internet, web browsing, email, uploading and downloading"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Haryana GK",
+   "topics": [
+    "Haryana history",
+    "Geography",
+    "Districts",
+    "Culture and literature",
+    "Civics",
+    "Environment"
+   ],
+   "focus": "Haryana history, geography, districts, culture, literature, civics, environment. Only stable, well-established facts; no office holders or recent news"
+  },
+  {
+   "group": "general",
+   "mock": 52,
+   "title": "Reasoning, Maths and Science",
+   "focus": "Exam-level reasoning, arithmetic and general science with solved examples"
+  }
+ ],
+ "product": {
+  "icon": "⛏️",
+  "tag": "NOTES + MCQ",
+  "theme": "dark-green",
+  "categories": [
+   "home",
+   "hssc"
+  ],
+  "price": 99,
+  "original_price": 199,
+  "discount": "50% OFF",
+  "features": [
+   "21 chapters on the HSSC syllabus (Advt. 06/2027)",
+   "720 practice MCQs with explanations",
+   "5 full mock tests, 100 questions each",
+   "English + Hindi, both in full",
+   "Memory tricks and exam-style hints",
+   "1-page revision for every chapter"
+  ],
+  "marks_distribution": [
+   {
+    "label": "Subject",
+    "value": "70%"
+   },
+   {
+    "label": "Computer",
+    "value": "10%"
+   },
+   {
+    "label": "General awareness, reasoning, maths, science, Haryana",
+    "value": "20%"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Which syllabus does it follow?",
+    "a": "The subject syllabus in Advt. 06/2027, which HSSC marks as tentative."
+   },
+   {
+    "q": "Which language is it in?",
+    "a": "Full English and Hindi."
+   },
+   {
+    "q": "How will I get the PDF?",
+    "a": "Download links are emailed to you right after payment."
+   }
+  ],
+  "article_intro": "The HSSC Mining Inspector 2027 written exam gives 70% weight to the subject, 10% to computer and 20% to general awareness. This PDF follows the same split, with chapter-wise notes, practice questions and five full mock tests.",
+  "name": "HSSC Mining Inspector 2027 Notes + MCQs + 5 Mock Tests",
+  "short_desc": "HSSC Mining Inspector के लिए bilingual geology notes, MCQs और 5 mock tests.",
+  "description": "HSSC Mining Inspector (Advt. 06/2027) के geology syllabus पर बनी PDF. हर chapter में English + Hindi notes, memory tricks, practice MCQs with explanations और 1-page revision. अंत में 5 mock tests answer keys के साथ.",
+  "meta_description": "HSSC Mining Inspector 2027 notes PDF with 720 MCQs, explanations and 5 mock tests on the Advt 06/2027 geology syllabus. English + Hindi.",
+  "article_title": "HSSC Mining Inspector 2027: Notes, MCQs and Mock Tests",
+  "exam_overview": [
+   {
+    "label": "Board",
+    "value": "HSSC"
+   },
+   {
+    "label": "Post",
+    "value": "Mining Inspector (Advt. 06/2027, Cat. 25)"
+   },
+   {
+    "label": "Vacancies",
+    "value": "64"
+   }
+  ]
+ }
+}
